@@ -1,0 +1,7 @@
+# Upstream packages: zenstruck/browser, whose tests are in the ledger. The
+# parts of other packages that the port contains are in upstream.tsv. The
+# Symfony components are those of php2rust/symfony--symfony-rs (git
+# dependencies); they are not fetched here.
+# Checked out at upstream/<package> by scripts/fetch-upstream.sh.
+# package	version	reference	repository
+zenstruck/browser	1.16.0	978ffa85d2350b106896f18ba5688cad2301360a	https://github.com/zenstruck/browser.git
