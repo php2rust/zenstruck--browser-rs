@@ -1,0 +1,50 @@
+[package]
+name = "php2rs-zenstruck-browser"
+# This crate's own version, then the version of zenstruck/browser it ports.
+version = "0.1.0+1.16.0"
+edition = "2024"
+license = "MIT"
+# Not published before the owner's decision.
+publish = false
+autotests = false
+description = "Port of zenstruck/browser to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/zenstruck--browser-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "symfony", "testing", "browser"]
+include = ["/src", "/README.md", "/LICENSE*", "/NOTICE*"]
+
+[dependencies]
+php2rs-compatibility-tools = { workspace = true, features = ["regex", "value"] }
+symfony-browser-kit = { workspace = true }
+symfony-css-selector = { workspace = true }
+symfony-dependency-injection = { workspace = true }
+symfony-deprecation-contracts = { workspace = true }
+symfony-dom-crawler = { workspace = true }
+symfony-dotenv = { workspace = true }
+symfony-error-handler = { workspace = true }
+symfony-filesystem = { workspace = true }
+symfony-framework-bundle = { workspace = true }
+symfony-http-foundation = { workspace = true }
+symfony-http-kernel = { workspace = true }
+symfony-json-path = { workspace = true }
+symfony-security-core = { workspace = true }
+symfony-var-dumper = { workspace = true }
+symfony-var-exporter = { workspace = true }
+
+[dev-dependencies]
+php2rs-compatibility-tools = { workspace = true, features = ["value", "vectors"] }
+rstest = { workspace = true }
+serde_json = { workspace = true }
+symfony-config = { workspace = true }
+symfony-console-dependency-injection = { workspace = true }
+symfony-dependency-injection = { workspace = true, features = ["vectors"] }
+symfony-routing = { workspace = true }
+symfony-security-bundle = { workspace = true }
+
+[[test]]
+name = "main"
+path = "tests/main.rs"
+
+[lints]
+workspace = true
