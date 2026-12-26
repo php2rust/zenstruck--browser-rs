@@ -6,7 +6,7 @@ This is the complete list of the known differences between `php2rs-zenstruck-bro
 test that fixes the behaviour of the port where there is one.
 
 Review: the ported code and tests compared with the PHP source on 2026-12-26, and random JSON
-cases and random steps on pages compared with PHP 8.4.27. Not yet approved by the owner.
+cases and random steps on pages compared with PHP 8.4.27. Approved by the owner on 2026-12-26.
 
 | No. | In PHP | In this port | Reason | Test |
 |---|---|---|---|---|
