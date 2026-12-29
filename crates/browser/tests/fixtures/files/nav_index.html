@@ -1,0 +1,25 @@
+<p id="turbo-status">turbo inactive</p>
+<script>if (window.Turbo) document.getElementById('turbo-status').textContent = 'turbo active'</script>
+<a href="/nav/target">advance link</a>
+<a href="/nav/target" data-turbo-action="replace">replace link</a>
+<a href="/nav/target#section">fragment link</a>
+<a href="#local">anchor link</a>
+<a href="/nav/redirect">redirect link</a>
+<a href="/nav/target" data-turbo="false">opt out link</a>
+<a href="/zip">download link</a>
+<a href="/nav/reload">reload link</a>
+<a href="/nav/delete" data-turbo-method="delete">delete link</a>
+<a href="/nav/target" data-turbo-method="get" data-turbo-confirm="Are you sure?">confirm link</a>
+<form action="/nav/search" method="get">
+    <label for="q">Search</label>
+    <input id="q" name="q" type="text">
+    <button>search</button>
+</form>
+<form action="/nav/create" method="post">
+    %error%
+    <label for="title">Title</label>
+    <input id="title" name="title" type="text">
+    <button>create</button>
+</form>
+<div style="height: 3000px"></div>
+<h2 id="local">local anchor</h2>

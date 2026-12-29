@@ -30,7 +30,7 @@ use crate::error::{browser_kit, logic, runtime};
 use crate::same_url_assertion::SameUrlAssertion;
 use crate::session::Session;
 use crate::test::register_browser;
-use crate::{ApiBrowser, Callback, CookieJar, KernelBrowser, Result};
+use crate::{ApiBrowser, Callback, KernelBrowser, Result};
 
 /// The parts of the URL that the assertions compare.
 const PARTS: &[&str] = &["path", "query", "fragment"];
@@ -84,7 +84,9 @@ pub trait Browser: Clone + Sized {
     /// The `parts` of the current URL (names of `parse_url()`) are those of
     /// `expected`.
     fn assert_on_parts(self, expected: &str, parts: &[&str]) -> Result<Self> {
-        SameUrlAssertion::new(&self.session().get_current_url()?, expected, parts).run()?;
+        self.session().eventually(|session| {
+            SameUrlAssertion::new(&session.get_current_url()?, expected, parts).run()
+        })?;
 
         Ok(self)
     }
@@ -97,7 +99,9 @@ pub trait Browser: Clone + Sized {
 
     /// One of the `parts` of the current URL is not that of `expected`.
     fn assert_not_on_parts(self, expected: &str, parts: &[&str]) -> Result<Self> {
-        SameUrlAssertion::new(&self.session().get_current_url()?, expected, parts).not()?;
+        self.session().eventually(|session| {
+            SameUrlAssertion::new(&session.get_current_url()?, expected, parts).not()
+        })?;
 
         Ok(self)
     }
@@ -160,7 +164,7 @@ pub trait Browser: Clone + Sized {
         if let Some(expected) = expected {
             self.session()
                 .assert()?
-                .run(|assert| assert.response_header_equals(header, expected))?;
+                .run_once(|assert| assert.response_header_equals(header, expected))?;
         } else {
             let actual = self.session().get_response_header(header)?;
             that(actual.map_or(Value::Null, Value::string))
@@ -178,7 +182,7 @@ pub trait Browser: Clone + Sized {
     fn assert_header_contains(self, header: &str, expected: &str) -> Result<Self> {
         self.session()
             .assert()?
-            .run(|assert| assert.response_header_contains(header, expected))?;
+            .run_once(|assert| assert.response_header_contains(header, expected))?;
 
         Ok(self)
     }
@@ -248,9 +252,7 @@ pub trait Browser: Clone + Sized {
 
     /// The next requests have an authenticated user of the firewall.
     fn acting_as_in(self, user: UserRef, firewall: &str) -> Result<Self> {
-        self.client()
-            .with_mut(|client| client.login_user(user, firewall, PhpArray::new()))
-            .map_err(browser_kit)?;
+        self.session().driver().login_user(user, firewall)?;
 
         Ok(self)
     }
@@ -290,16 +292,14 @@ pub trait Browser: Clone + Sized {
     /// The browser does not follow the next redirects.
     #[must_use]
     fn intercept_redirects(self) -> Self {
-        self.client()
-            .with_mut(|client| client.follow_redirects(false));
+        self.session().driver().follow_redirects(false);
 
         self
     }
 
     /// The browser follows the next redirects, and the current one.
     fn follow_redirects(self) -> Result<Self> {
-        self.client()
-            .with_mut(|client| client.follow_redirects(true));
+        self.session().driver().follow_redirects(true);
         if self.session().is_started() && self.session().is_redirect()? {
             return self.follow_redirect();
         }
@@ -318,9 +318,7 @@ pub trait Browser: Clone + Sized {
             if !self.session().is_redirect()? {
                 break;
             }
-            self.client()
-                .with_mut(|client| client.follow_redirect().map(drop))
-                .map_err(browser_kit)?;
+            self.session().driver().follow_redirect()?;
         }
 
         Ok(self)
@@ -341,10 +339,7 @@ pub trait Browser: Clone + Sized {
 
     /// The response is a redirect.
     fn assert_redirected(self) -> Result<Self> {
-        if self
-            .client()
-            .with(symfony_browser_kit::AbstractBrowser::is_following_redirects)
-        {
+        if self.session().driver().is_following_redirects() {
             return Err(runtime(
                 "Cannot assert redirected if not intercepting redirects. Call \
                  ->interceptRedirects() before making the request.",
@@ -498,11 +493,7 @@ pub fn saved_artifacts(core: &Core) -> Vec<(String, Vec<String>)> {
 }
 
 pub fn profile(core: &Core) -> Result<ProfileRef> {
-    let profile = core
-        .session()
-        .client()
-        .with(KernelBrowserMethods::get_profile)
-        .map_err(browser_kit)?;
+    let profile = core.session().driver().profile()?;
 
     profile.as_ref().and_then(ProfileObject::of).ok_or_else(|| {
         runtime(
@@ -537,7 +528,12 @@ pub fn http_session(core: &Core) -> Result<Arc<dyn SessionInterface>> {
         .as_ref()
         .and_then(SessionObject::session)
         .ok_or_else(|| logic("Sessions are not available/enabled."))?;
-    if let Some(cookie) = CookieJar::new(core.session().client().clone()).get(&session.get_name()) {
+    if let Some(cookie) = core
+        .session()
+        .driver()
+        .cookie_jar()
+        .get(&session.get_name())
+    {
         session
             .set_id(&cookie.get_value().to_string_lossy())
             .map_err(|error| to_thrown(&error))?;
@@ -552,7 +548,7 @@ fn flush_http_session(core: &Core) -> Result<()> {
     let Some(session) = core.replace_http_session(None) else {
         return Ok(());
     };
-    let jar = CookieJar::new(core.session().client().clone());
+    let jar = core.session().driver().cookie_jar();
     let cookie = jar.get(&session.get_name());
     // only reading must not start a session the app would then see
     if cookie.is_none() && session.session_is_empty() == Some(true) {

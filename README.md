@@ -21,16 +21,14 @@ documented scope.
 
 An unofficial Rust port of [zenstruck/browser](https://github.com/zenstruck/browser) 1.16.0: a fluent interface to test the pages and the API of a Symfony application through its kernel. It has the HTML browser and the API browser, the assertions on pages, forms, responses, headers and JSON documents, the HTTP options, the components, the callbacks with their arguments, the test case methods, and the extension that saves the state of a browser when a test fails. It also has the parts that the browser uses of [behat/mink](https://github.com/minkphp/Mink), [zenstruck/assert](https://github.com/zenstruck/assert), [mtdowling/jmespath.php](https://github.com/jmespath/jmespath.php) and [justinrainbow/json-schema](https://github.com/jsonrainbow/json-schema). It builds on [php2rust/symfony--symfony-rs](https://github.com/php2rust/symfony--symfony-rs). The upstream revisions are pinned in `parity/packages.tsv` and `upstream.tsv`; `parity/classes/` lists every upstream file and whether it is ported.
 
-The browsers that control a real browser (Panther and Playwright) are not ported.
+The feature `playwright` adds `PlaywrightBrowser`, which controls a real browser. It has parts of [playwright-php/playwright-symfony](https://github.com/playwright-php/playwright-symfony), and uses the crate [playwright-rs](https://crates.io/crates/playwright-rs). `PantherBrowser`, which is deprecated since 1.11, is not ported.
 
 ## Status
 
 | Package | Tests | Ported | n/a | Pending |
 |---|---:|---:|---:|---:|
-| zenstruck/browser | 500 | 256 | 244 | 0 |
-| **Total** | 500 | 256 | 244 | 0 |
-
-235 of the n/a tests are for Playwright.
+| zenstruck/browser | 500 | 488 | 12 | 0 |
+| **Total** | 500 | 488 | 12 | 0 |
 
 ## Differences from upstream
 
@@ -61,6 +59,11 @@ clippy with `-D warnings` with and without `--all-features`,
 parity and classes checks. It reuses `dev_check.py full`. Every check runs
 even after a failure; the failures are listed at the end.
 
-The tests need no server.
+The tests need no server. The tests of `PlaywrightBrowser` need a real browser, so the checks
+only compile them. To run them with an installed Chrome:
+
+```sh
+PLAYWRIGHT_CHANNEL=chrome cargo test --features playwright -- --ignored
+```
 
 Not affiliated with or endorsed by the authors of zenstruck/browser. See LICENSE, LICENSE-UPSTREAM and NOTICE for copyright and license notices.

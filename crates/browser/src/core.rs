@@ -15,6 +15,8 @@ use symfony_dotenv::Globals;
 use symfony_framework_bundle::test::web_test_case::SharedClient;
 use symfony_http_foundation::session::session_interface::SessionInterface;
 
+#[cfg(feature = "playwright")]
+use crate::class::PLAYWRIGHT_BROWSER;
 use crate::class::{API_BROWSER, HTML_BROWSER, KERNEL_BROWSER, concrete, is_a};
 use crate::error::logic;
 use crate::session::BrowserKitDriver;
@@ -82,9 +84,23 @@ impl Core {
         options: PhpArray,
         globals: Arc<Mutex<Globals>>,
     ) -> Self {
-        let is_true = |name: &str| options.get(&name.into()).is_none_or(Value::is_truthy);
-        client.with_mut(|client| client.follow_redirects(is_true("follow_redirects")));
         let session = Session::new(BrowserKitDriver::new(client));
+
+        Self::with_session(class, session, options, globals)
+    }
+
+    /// [`Self::new`], with the session of another driver.
+    #[must_use]
+    pub fn with_session(
+        class: &str,
+        session: Session,
+        options: PhpArray,
+        globals: Arc<Mutex<Globals>>,
+    ) -> Self {
+        let is_true = |name: &str| options.get(&name.into()).is_none_or(Value::is_truthy);
+        session
+            .driver()
+            .follow_redirects(is_true("follow_redirects"));
         if !is_true("catch_exceptions") {
             session.catch_exceptions(false);
         }
@@ -270,6 +286,19 @@ pub fn api_class(globals: &Globals) -> Result<String> {
         class.as_deref().unwrap_or(API_BROWSER),
         API_BROWSER,
         "API_BROWSER_CLASS",
+    )
+}
+
+/// The class of the browser that controls a real browser:
+/// `PLAYWRIGHT_BROWSER_CLASS`.
+#[cfg(feature = "playwright")]
+pub fn playwright_class(globals: &Globals) -> Result<String> {
+    let class = configured(globals, "PLAYWRIGHT_BROWSER_CLASS");
+
+    ensure_class(
+        class.as_deref().unwrap_or(PLAYWRIGHT_BROWSER),
+        PLAYWRIGHT_BROWSER,
+        "PLAYWRIGHT_BROWSER_CLASS",
     )
 }
 

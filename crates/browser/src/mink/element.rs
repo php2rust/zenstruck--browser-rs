@@ -9,7 +9,7 @@ use php2rs_compatibility_tools::value::{PhpString, Value};
 use super::exception::{driver as driver_exception, element_not_found};
 use super::selector::{Locator, Selector, prepend};
 use crate::Result;
-use crate::session::BrowserKitDriver;
+use crate::session::SharedDriver;
 
 /// An element that can have other elements: the page, or a node of it.
 ///
@@ -19,7 +19,7 @@ pub trait TraversableElement: Sized {
     fn xpath(&self) -> &str;
 
     /// The driver of the page.
-    fn driver(&self) -> &BrowserKitDriver;
+    fn driver(&self) -> &SharedDriver;
 
     /// Whether the element has an element for `locator`.
     fn has(&self, selector: Selector, locator: impl Into<Locator>) -> Result<bool> {
@@ -28,7 +28,7 @@ pub trait TraversableElement: Sized {
 
     /// Whether the page still has the element.
     fn is_valid(&self) -> Result<bool> {
-        Ok(self.driver().find(self.xpath())?.len() == 1)
+        Ok(self.driver().find_element_xpaths(self.xpath())?.len() == 1)
     }
 
     /// Calls `callback` until it gives a value or `timeout` is over.
@@ -69,8 +69,14 @@ pub trait TraversableElement: Sized {
             return self.find_all(Selector::NamedPartial, locator);
         }
 
-        self.driver()
-            .find(&prepend(&selector.to_xpath(&locator)?, self.xpath()))
+        let xpaths = self
+            .driver()
+            .find_element_xpaths(&prepend(&selector.to_xpath(&locator)?, self.xpath()))?;
+
+        Ok(xpaths
+            .into_iter()
+            .map(|xpath| NodeElement::new(xpath, self.driver().clone()))
+            .collect())
     }
 
     /// The text of the element.
@@ -200,11 +206,11 @@ fn required_field(element: &impl TraversableElement, locator: &str) -> Result<No
 /// The page.
 #[derive(Clone, Debug)]
 pub struct DocumentElement {
-    driver: BrowserKitDriver,
+    driver: SharedDriver,
 }
 
 impl DocumentElement {
-    pub(crate) const fn new(driver: BrowserKitDriver) -> Self {
+    pub(crate) const fn new(driver: SharedDriver) -> Self {
         Self { driver }
     }
 
@@ -232,7 +238,7 @@ impl TraversableElement for DocumentElement {
         "//html"
     }
 
-    fn driver(&self) -> &BrowserKitDriver {
+    fn driver(&self) -> &SharedDriver {
         &self.driver
     }
 }
@@ -241,7 +247,7 @@ impl TraversableElement for DocumentElement {
 #[derive(Clone, Debug)]
 pub struct NodeElement {
     xpath: String,
-    driver: BrowserKitDriver,
+    driver: SharedDriver,
 }
 
 impl TraversableElement for NodeElement {
@@ -249,7 +255,7 @@ impl TraversableElement for NodeElement {
         &self.xpath
     }
 
-    fn driver(&self) -> &BrowserKitDriver {
+    fn driver(&self) -> &SharedDriver {
         &self.driver
     }
 }
@@ -261,7 +267,7 @@ impl TraversableElement for NodeElement {
     reason = "the errors are the same for each method"
 )]
 impl NodeElement {
-    pub(crate) const fn new(xpath: String, driver: BrowserKitDriver) -> Self {
+    pub(crate) const fn new(xpath: String, driver: SharedDriver) -> Self {
         Self { xpath, driver }
     }
 

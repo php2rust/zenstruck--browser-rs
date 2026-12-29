@@ -4,4 +4,5 @@
 
 pub mod browsers;
 pub mod kernel;
+mod navigation;
 pub mod test_case;

@@ -21,6 +21,8 @@ mod json;
 pub mod json_schema;
 mod kernel_browser;
 pub mod mink;
+#[cfg(feature = "playwright")]
+pub mod playwright;
 mod same_url_assertion;
 pub mod session;
 pub mod test;
@@ -30,6 +32,8 @@ pub use core::Core;
 pub use api_browser::{ApiBrowser, ApiMethods};
 pub use argument::{Argument, Callback, Collected, New, Outcome};
 pub use browser::{Browser, UserIdentifier};
+#[cfg(feature = "playwright")]
+pub use class::PLAYWRIGHT_BROWSER;
 pub use class::{API_BROWSER, BROWSER, ClassKind, HTML_BROWSER, KERNEL_BROWSER, declare_class};
 pub use component::Component;
 pub use cookie_jar::CookieJar;
@@ -38,4 +42,6 @@ pub use htmlable::Htmlable;
 pub use http_options::HttpOptions;
 pub use json::Json;
 pub use kernel_browser::{HtmlBrowser, KernelBrowser, KernelBrowserMethods};
+#[cfg(feature = "playwright")]
+pub use playwright::PlaywrightBrowser;
 pub use session::Session;

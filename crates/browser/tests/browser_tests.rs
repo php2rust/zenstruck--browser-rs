@@ -1,4 +1,4 @@
-//! The tests that both kinds of test case run (`each_case`).
+//! The tests that each kind of browser runs ([`BrowserCase`]).
 //!
 //! `invalid_use_callback_parameter_throws_type_error` is an error of the
 //! compiler here.
@@ -17,9 +17,7 @@ use std::time::SystemTime;
 
 use php2rs_compatibility_tools::value::{Value, php_array};
 use php2rs_zenstruck_browser::test::BrowserExtension;
-use php2rs_zenstruck_browser::{
-    Browser as _, Collected, CookieJar, Htmlable as _, KERNEL_BROWSER, KernelBrowser, New, Result,
-};
+use php2rs_zenstruck_browser::{Browser, Collected, CookieJar, Htmlable as _, New, Result};
 use symfony_browser_kit::Cookie;
 use symfony_dom_crawler::Crawler;
 use symfony_framework_bundle::kernel_browser::BrowserContainer;
@@ -31,7 +29,7 @@ use symfony_security_core::user::user_interface::UserRef;
 
 use crate::fixture::browsers::{TestComponent1, TestComponent2};
 use crate::fixture::kernel::CUSTOM_EXCEPTION;
-use crate::fixture::test_case::each_case;
+use crate::fixture::test_case::{BrowserCase, browser_tests, playwright_tests};
 use crate::support::{assert_fails, assert_throws, catch_var_dumper_output};
 
 type SharedSession = Arc<dyn SessionInterface>;
@@ -58,9 +56,8 @@ fn set_session_value(session: &SharedSession, name: &str, value: &str) {
     session.set(name, Value::string(value)).unwrap();
 }
 
-#[test]
-fn can_write_to_the_session_before_making_a_request() {
-    each_case(|case| {
+fn can_write_to_the_session_before_making_a_request<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .using(|session: SharedSession| set_session_value(&session, "key", "set by the test"))?
             .visit("/read-session")?
@@ -70,9 +67,8 @@ fn can_write_to_the_session_before_making_a_request() {
     });
 }
 
-#[test]
-fn reading_the_session_before_making_a_request_does_not_start_one() {
-    each_case(|case| {
+fn reading_the_session_before_making_a_request_does_not_start_one<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .using(|session: SharedSession| {
                 assert_eq!(session_value(&session, "key"), Value::Null);
@@ -83,9 +79,8 @@ fn reading_the_session_before_making_a_request_does_not_start_one() {
     });
 }
 
-#[test]
-fn can_read_the_session_written_by_the_application() {
-    each_case(|case| {
+fn can_read_the_session_written_by_the_application<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .visit("/page1?start-session=1")?
             .using(|session: SharedSession| {
@@ -96,9 +91,8 @@ fn can_read_the_session_written_by_the_application() {
     });
 }
 
-#[test]
-fn session_written_by_the_test_is_visible_to_the_application_and_back() {
-    each_case(|case| {
+fn session_written_by_the_test_is_visible_to_the_application_and_back<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .visit("/page1?start-session=1")?
             .using(|session: SharedSession| {
@@ -119,13 +113,12 @@ fn session_written_by_the_test_is_visible_to_the_application_and_back() {
 /// The session id must not change when the test only reads or updates it,
 /// otherwise anything the application had stored under the previous id would
 /// be dropped.
-#[test]
-fn using_the_session_keeps_the_existing_session_cookie() {
+fn using_the_session_keeps_the_existing_session_cookie<C: BrowserCase>() {
     let session_id = |jar: &CookieJar| {
         jar.get("MOCKSESSID")
             .map(|cookie| cookie.get_value().to_string_lossy().into_owned())
     };
-    each_case(|case| {
+    C::each(|case| {
         let id = RefCell::new(None);
 
         case.browser()?
@@ -148,11 +141,10 @@ fn using_the_session_keeps_the_existing_session_cookie() {
     });
 }
 
-#[test]
-fn fails_if_trying_to_manipulate_exception_page() {
+fn fails_if_trying_to_manipulate_exception_page<C: BrowserCase>() {
     let message =
         format!("The last request threw an exception: {CUSTOM_EXCEPTION} - exception thrown");
-    each_case(|case| {
+    C::each(|case| {
         assert_fails(case.browser()?.visit("/exception")?.click("foo"), &message);
         assert_fails(
             case.browser()?
@@ -169,9 +161,8 @@ fn fails_if_trying_to_manipulate_exception_page() {
     });
 }
 
-#[test]
-fn can_enable_exception_throwing() {
-    each_case(|case| {
+fn can_enable_exception_throwing<C: BrowserCase>() {
+    C::each(|case| {
         assert_throws(
             case.browser()?.throw_exceptions().visit("/exception"),
             CUSTOM_EXCEPTION,
@@ -182,9 +173,8 @@ fn can_enable_exception_throwing() {
     });
 }
 
-#[test]
-fn can_re_enable_catching_exceptions() {
-    each_case(|case| {
+fn can_re_enable_catching_exceptions<C: BrowserCase>() {
+    C::each(|case| {
         let browser = case.browser()?;
 
         assert!(
@@ -203,10 +193,9 @@ fn can_re_enable_catching_exceptions() {
     });
 }
 
-#[test]
-fn fails_if_expected_exception_not_thrown() {
+fn fails_if_expected_exception_not_thrown<C: BrowserCase>() {
     let message = "No exception thrown. Expected \"RuntimeException\".";
-    each_case(|case| {
+    C::each(|case| {
         // visit
         assert_fails(
             case.browser()?
@@ -240,9 +229,8 @@ fn fails_if_expected_exception_not_thrown() {
 const EXPECTED_EXCEPTION: &str =
     "The last request threw the expected exception: make another request before continuing.";
 
-#[test]
-fn fails_if_acting_after_an_expected_exception() {
-    each_case(|case| {
+fn fails_if_acting_after_an_expected_exception<C: BrowserCase>() {
+    C::each(|case| {
         // the throwing request never produced a response, the previous page is still loaded
         assert_fails(
             case.browser()?
@@ -275,14 +263,13 @@ fn fails_if_acting_after_an_expected_exception() {
 
 /// These read the response without going through `page()`, so they need the
 /// check of their own.
-#[test]
-fn fails_if_reading_the_response_when_the_request_threw() {
-    let accessors: [fn(KernelBrowser) -> Result<()>; 3] = [
+fn fails_if_reading_the_response_when_the_request_threw<C: BrowserCase>() {
+    let accessors: [fn(C::Browser) -> Result<()>; 3] = [
         |browser| browser.assert_status(200).map(drop),
         |browser| browser.assert_successful().map(drop),
         |browser| browser.crawler().map(drop),
     ];
-    each_case(|case| {
+    C::each(|case| {
         for accessor in accessors {
             let browser = case
                 .browser()?
@@ -297,9 +284,8 @@ fn fails_if_reading_the_response_when_the_request_threw() {
     });
 }
 
-#[test]
-fn multiple_browsers() {
-    each_case(|case| {
+fn multiple_browsers<C: BrowserCase>() {
+    C::each(|case| {
         let browser1 = case.browser()?.visit("/page1")?.assert_on("/page1")?;
 
         case.browser()?.visit("/page2")?.assert_on("/page2")?;
@@ -311,9 +297,8 @@ fn multiple_browsers() {
     });
 }
 
-#[test]
-fn assert_on() {
-    each_case(|case| {
+fn assert_on<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .visit("/page1")?
             .assert_on("/page1")?
@@ -330,9 +315,8 @@ fn assert_on() {
     });
 }
 
-#[test]
-fn assert_on_encoded() {
-    each_case(|case| {
+fn assert_on_encoded<C: BrowserCase>() {
+    C::each(|case| {
         for (url, expected) in [
             ("/page1?filter[q]=value", "/page1?filter[q]=value"),
             ("/page1?filter%5Bq%5D=value", "/page1?filter[q]=value"),
@@ -355,14 +339,13 @@ fn assert_on_encoded() {
     });
 }
 
-#[test]
-fn can_use_current_browser() {
-    each_case(|case| {
+fn can_use_current_browser<C: BrowserCase>() {
+    C::each(|case| {
         let browser = case.browser()?;
 
         browser
             .clone()
-            .using(|b: KernelBrowser| {
+            .using(|b: C::Browser| {
                 assert!(b.same(&browser));
 
                 browser.clone().visit("/redirect1")
@@ -374,32 +357,30 @@ fn can_use_current_browser() {
     });
 }
 
-#[test]
-fn can_use_components() {
-    each_case(|case| {
+fn can_use_components<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
-            .using(|component: New<TestComponent1>| component.assert_title("h1 title"))?
+            .using(|component: New<TestComponent1<C::Browser>>| component.assert_title("h1 title"))?
             .assert_on("/page1")?;
 
         Ok(())
     });
 }
 
-#[test]
-fn component_pre_assertions_and_actions_are_called() {
-    each_case(|case| {
-        case.browser()?.using(|component: New<TestComponent2>| {
-            assert!(component.pre_actions_called);
-            assert!(component.pre_assertions_called);
-        })?;
+fn component_pre_assertions_and_actions_are_called<C: BrowserCase>() {
+    C::each(|case| {
+        case.browser()?
+            .using(|component: New<TestComponent2<C::Browser>>| {
+                assert!(component.pre_actions_called);
+                assert!(component.pre_assertions_called);
+            })?;
 
         Ok(())
     });
 }
 
-#[test]
-fn can_use_crawler() {
-    each_case(|case| {
+fn can_use_crawler<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?.visit("/page1")?.using(|crawler: Crawler| {
             let title = crawler.filter("h1").unwrap().text(None, true).unwrap();
 
@@ -410,9 +391,8 @@ fn can_use_crawler() {
     });
 }
 
-#[test]
-fn can_use_cookie_jar() {
-    each_case(|case| {
+fn can_use_cookie_jar<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .visit("/page1?start-session=1")?
             .using(|jar: CookieJar| assert!(jar.get("MOCKSESSID").is_some()))?;
@@ -421,8 +401,7 @@ fn can_use_cookie_jar() {
     });
 }
 
-#[test]
-fn can_manipulate_cookies() {
+fn can_manipulate_cookies<C: BrowserCase>() {
     let now = SystemTime::now()
         .duration_since(SystemTime::UNIX_EPOCH)
         .unwrap()
@@ -453,7 +432,7 @@ fn can_manipulate_cookies() {
     )
     .unwrap();
 
-    each_case(|case| {
+    C::each(|case| {
         case.browser()?
             .visit("/page1?start-session=1")?
             .using(|jar: CookieJar| {
@@ -502,19 +481,17 @@ fn can_manipulate_cookies() {
     });
 }
 
-#[test]
-fn with_can_accept_multiple_browsers_and_components() {
-    each_case(|case| {
+fn with_can_accept_multiple_browsers_and_components<C: BrowserCase>() {
+    C::each(|case| {
         let browser = case.browser()?;
 
         browser.clone().using(
-            |browser1: KernelBrowser,
-             browser2: KernelBrowser,
-             component1: New<TestComponent1>,
-             _: New<TestComponent2>,
+            |browser1: C::Browser,
+             browser2: C::Browser,
+             component1: New<TestComponent1<C::Browser>>,
+             _: New<TestComponent2<C::Browser>>,
              _: Crawler,
              client: SharedClient| {
-                assert!(browser1.is_instance(KERNEL_BROWSER));
                 assert_eq!(browser1.class(), browser.class());
                 assert_eq!(browser2.class(), browser.class());
                 assert!(client.same(browser.client()));
@@ -529,9 +506,8 @@ fn with_can_accept_multiple_browsers_and_components() {
 
 const NOT_INTERCEPTING: &str = "Cannot assert redirected if not intercepting redirects. Call ->interceptRedirects() before making the request.";
 
-#[test]
-fn exception_thrown_if_asserting_redirected_and_not_intercepting_redirects() {
-    each_case(|case| {
+fn exception_thrown_if_asserting_redirected_and_not_intercepting_redirects<C: BrowserCase>() {
+    C::each(|case| {
         assert_throws(
             case.browser()?.visit("/redirect1")?.assert_redirected(),
             "RuntimeException",
@@ -542,9 +518,8 @@ fn exception_thrown_if_asserting_redirected_and_not_intercepting_redirects() {
     });
 }
 
-#[test]
-fn exception_thrown_if_asserting_redirected_to_and_not_intercepting_redirects() {
-    each_case(|case| {
+fn exception_thrown_if_asserting_redirected_to_and_not_intercepting_redirects<C: BrowserCase>() {
+    C::each(|case| {
         assert_throws(
             case.browser()?
                 .visit("/redirect1")?
@@ -562,9 +537,8 @@ fn path_info(collector: &Collected<RequestDataCollector>) -> Result<String> {
     collector.with(|collector| collector.get_path_info().to_string_lossy().into_owned())
 }
 
-#[test]
-fn click_and_intercept() {
-    each_case(|case| {
+fn click_and_intercept<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .visit("/page1")?
             .click_and_intercept("Submit Redirect")?
@@ -580,9 +554,8 @@ fn click_and_intercept() {
     });
 }
 
-#[test]
-fn can_use_container_as_typehint() {
-    each_case(|case| {
+fn can_use_container_as_typehint<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?.using(|container: BrowserContainer| {
             // a private service: only the test container can resolve it
             assert!(container.has("security.token_storage").unwrap());
@@ -592,9 +565,8 @@ fn can_use_container_as_typehint() {
     });
 }
 
-#[test]
-fn can_make_authentication_assertions() {
-    each_case(|case| {
+fn can_make_authentication_assertions<C: BrowserCase>() {
+    C::each(|case| {
         let user = user();
 
         case.browser()?
@@ -611,10 +583,9 @@ fn can_make_authentication_assertions() {
     });
 }
 
-#[test]
-fn can_login_with_a_form_and_be_remembered() {
+fn can_login_with_a_form_and_be_remembered<C: BrowserCase>() {
     let token = "Symfony\\Component\\Security\\Core\\Authentication\\Token";
-    each_case(|case| {
+    C::each(|case| {
         case.browser()?
             .visit("/login")?
             .fill_field("Username", "kevin")?
@@ -639,9 +610,8 @@ fn can_login_with_a_form_and_be_remembered() {
     });
 }
 
-#[test]
-fn can_enable_the_profiler() {
-    each_case(|case| {
+fn can_enable_the_profiler<C: BrowserCase>() {
+    C::each(|case| {
         let profile = case
             .browser()?
             .with_profiling()?
@@ -654,9 +624,8 @@ fn can_enable_the_profiler() {
     });
 }
 
-#[test]
-fn extension_saves_the_browser_state_when_a_test_fails() {
-    each_case(|case| {
+fn extension_saves_the_browser_state_when_a_test_fails<C: BrowserCase>() {
+    C::each(|case| {
         // drives the hooks of the test runner: a state that cannot be saved is
         // no error, so a regression there is invisible without asserting the
         // artifacts land
@@ -674,9 +643,8 @@ fn extension_saves_the_browser_state_when_a_test_fails() {
     });
 }
 
-#[test]
-fn can_profile_multiple_requests() {
-    each_case(|case| {
+fn can_profile_multiple_requests<C: BrowserCase>() {
+    C::each(|case| {
         let browser = case.browser()?;
 
         let first = browser
@@ -694,9 +662,8 @@ fn can_profile_multiple_requests() {
     });
 }
 
-#[test]
-fn can_access_the_profiler() {
-    each_case(|case| {
+fn can_access_the_profiler<C: BrowserCase>() {
+    C::each(|case| {
         let profile = case
             .browser()?
             .with_profiling()?
@@ -709,9 +676,8 @@ fn can_access_the_profiler() {
     });
 }
 
-#[test]
-fn can_use_data_collector() {
-    each_case(|case| {
+fn can_use_data_collector<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?.with_profiling()?.visit("/page1")?.using(
             |collector: Collected<RequestDataCollector>| -> Result<()> {
                 assert_eq!(path_info(&collector)?, "/page1");
@@ -732,9 +698,8 @@ fn text(value: &Value) -> String {
     }
 }
 
-#[test]
-fn can_dump_response() {
-    each_case(|case| {
+fn can_dump_response<C: BrowserCase>() {
+    C::each(|case| {
         let output = catch_var_dumper_output(|| case.browser()?.visit("/page1")?.dump().map(drop))?;
         let output = text(&output[0]);
 
@@ -746,9 +711,8 @@ fn can_dump_response() {
     });
 }
 
-#[test]
-fn can_save_source() {
-    each_case(|case| {
+fn can_save_source<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?.visit("/page1")?.save_source("source.txt")?;
         let contents = fs::read_to_string(case.source("source.txt")).unwrap();
 
@@ -760,9 +724,8 @@ fn can_save_source() {
 }
 
 /// PHP compares the file with itself. Here it must have the archive.
-#[test]
-fn can_save_source_as_zip() {
-    each_case(|case| {
+fn can_save_source_as_zip<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .visit("/zip")?
             .save_source("attachment.zip")?;
@@ -777,10 +740,9 @@ fn can_save_source_as_zip() {
     });
 }
 
-#[test]
-fn html_head_assertions() {
+fn html_head_assertions<C: BrowserCase>() {
     let description = "meta[name=\"description\"]";
-    each_case(|case| {
+    C::each(|case| {
         case.browser()?
             .visit("/page1")?
             .assert_see_in("title", "meta title")?
@@ -793,7 +755,7 @@ fn html_head_assertions() {
 }
 
 /// The answer to the form that the three tests below fill.
-fn assert_submitted(browser: KernelBrowser) -> Result<KernelBrowser> {
+fn assert_submitted<B: Browser>(browser: B) -> Result<B> {
     browser
         .assert_on("/submit-form")?
         .assert_contains("\"input_1\":\"Kevin\"")?
@@ -807,9 +769,8 @@ fn assert_submitted(browser: KernelBrowser) -> Result<KernelBrowser> {
 
 const NO_OPTIONS: [&str; 0] = [];
 
-#[test]
-fn form_actions_by_field_label() {
-    each_case(|case| {
+fn form_actions_by_field_label<C: BrowserCase>() {
+    C::each(|case| {
         let browser = case
             .browser()?
             .visit("/page1")?
@@ -828,9 +789,8 @@ fn form_actions_by_field_label() {
     });
 }
 
-#[test]
-fn form_actions_by_field_id() {
-    each_case(|case| {
+fn form_actions_by_field_id<C: BrowserCase>() {
+    C::each(|case| {
         let browser = case
             .browser()?
             .visit("/page1")?
@@ -849,9 +809,8 @@ fn form_actions_by_field_id() {
     });
 }
 
-#[test]
-fn form_actions_by_field_name() {
-    each_case(|case| {
+fn form_actions_by_field_name<C: BrowserCase>() {
+    C::each(|case| {
         let browser = case
             .browser()?
             .visit("/page1")?
@@ -869,9 +828,8 @@ fn form_actions_by_field_name() {
     });
 }
 
-#[test]
-fn select_field() {
-    each_case(|case| {
+fn select_field<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .visit("/page1")?
             .select_field("Input 2", Value::Null)?
@@ -889,9 +847,8 @@ fn select_field() {
     });
 }
 
-#[test]
-fn cannot_attach_file_that_does_not_exist() {
-    each_case(|case| {
+fn cannot_attach_file_that_does_not_exist<C: BrowserCase>() {
+    C::each(|case| {
         assert_throws(
             case.browser()?
                 .visit("/page1")?
@@ -904,9 +861,8 @@ fn cannot_attach_file_that_does_not_exist() {
     });
 }
 
-#[test]
-fn can_attach_multiple_files() {
-    each_case(|case| {
+fn can_attach_multiple_files<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .visit("/page1")?
             .attach_files("Input 9", &[file("attachment.txt"), file("xml.xml")])?
@@ -917,9 +873,8 @@ fn can_attach_multiple_files() {
     });
 }
 
-#[test]
-fn cannot_attach_multiple_files_to_a_non_multiple_input() {
-    each_case(|case| {
+fn cannot_attach_multiple_files_to_a_non_multiple_input<C: BrowserCase>() {
+    C::each(|case| {
         assert_throws(
             case.browser()?
                 .visit("/page1")?
@@ -932,9 +887,8 @@ fn cannot_attach_multiple_files_to_a_non_multiple_input() {
     });
 }
 
-#[test]
-fn can_dump_html_element() {
-    each_case(|case| {
+fn can_dump_html_element<C: BrowserCase>() {
+    C::each(|case| {
         let output = catch_var_dumper_output(|| {
             case.browser()?
                 .visit("/page1")?
@@ -953,9 +907,8 @@ fn can_dump_html_element() {
     });
 }
 
-#[test]
-fn if_dump_selector_matches_multiple_elements_all_are_dumped() {
-    each_case(|case| {
+fn if_dump_selector_matches_multiple_elements_all_are_dumped<C: BrowserCase>() {
+    C::each(|case| {
         let output = catch_var_dumper_output(|| {
             case.browser()?
                 .visit("/page1")?
@@ -975,9 +928,8 @@ fn if_dump_selector_matches_multiple_elements_all_are_dumped() {
     });
 }
 
-#[test]
-fn can_access_the_html_crawler() {
-    each_case(|case| {
+fn can_access_the_html_crawler<C: BrowserCase>() {
+    C::each(|case| {
         let crawler = case
             .browser()?
             .visit("/page1")?
@@ -991,9 +943,8 @@ fn can_access_the_html_crawler() {
     });
 }
 
-#[test]
-fn can_get_content() {
-    each_case(|case| {
+fn can_get_content<C: BrowserCase>() {
+    C::each(|case| {
         let content = case.browser()?.visit("/text")?.content()?;
 
         assert!(content.to_string_lossy().contains("text content"));
@@ -1002,9 +953,8 @@ fn can_get_content() {
     });
 }
 
-#[test]
-fn can_get_content_of_an_exception_page() {
-    each_case(|case| {
+fn can_get_content_of_an_exception_page<C: BrowserCase>() {
+    C::each(|case| {
         let content = case.browser()?.visit("/exception")?.content()?;
 
         assert!(content.to_string_lossy().contains("exception thrown"));
@@ -1013,18 +963,16 @@ fn can_get_content_of_an_exception_page() {
     });
 }
 
-#[test]
-fn exceptions_are_caught_by_default() {
-    each_case(|case| {
+fn exceptions_are_caught_by_default<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?.visit("/exception")?.assert_status(500)?;
 
         Ok(())
     });
 }
 
-#[test]
-fn can_expect_exception_for_form_submit() {
-    each_case(|case| {
+fn can_expect_exception_for_form_submit<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .visit("/page1")?
             .expect_exception("RuntimeException", Some("fail!"))
@@ -1034,9 +982,8 @@ fn can_expect_exception_for_form_submit() {
     });
 }
 
-#[test]
-fn can_expect_exception_for_link_click() {
-    each_case(|case| {
+fn can_expect_exception_for_link_click<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .visit("/page1")?
             // a real browser gets no response for a request the kernel failed to answer, so it
@@ -1048,9 +995,8 @@ fn can_expect_exception_for_link_click() {
     });
 }
 
-#[test]
-fn following_redirect_follows_all_by_default() {
-    each_case(|case| {
+fn following_redirect_follows_all_by_default<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .intercept_redirects()
             .visit("/redirect1")?
@@ -1063,9 +1009,8 @@ fn following_redirect_follows_all_by_default() {
     });
 }
 
-#[test]
-fn can_re_enable_following_redirects() {
-    each_case(|case| {
+fn can_re_enable_following_redirects<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .intercept_redirects()
             .visit("/redirect1")?
@@ -1078,9 +1023,8 @@ fn can_re_enable_following_redirects() {
     });
 }
 
-#[test]
-fn calling_follow_redirects_when_the_response_is_a_redirect_follows_the_redirect() {
-    each_case(|case| {
+fn calling_follow_redirects_when_the_response_is_a_redirect_follows_the_redirect<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .intercept_redirects()
             .visit("/redirect1")?
@@ -1095,9 +1039,10 @@ fn calling_follow_redirects_when_the_response_is_a_redirect_follows_the_redirect
     });
 }
 
-#[test]
-fn calling_follow_redirects_before_a_request_has_been_made_just_enables_following_redirects() {
-    each_case(|case| {
+fn calling_follow_redirects_before_a_request_has_been_made_just_enables_following_redirects<
+    C: BrowserCase,
+>() {
+    C::each(|case| {
         case.browser()?
             .follow_redirects()?
             .visit("/redirect1")?
@@ -1107,9 +1052,8 @@ fn calling_follow_redirects_before_a_request_has_been_made_just_enables_followin
     });
 }
 
-#[test]
-fn can_limit_redirects_followed() {
-    each_case(|case| {
+fn can_limit_redirects_followed<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .intercept_redirects()
             .visit("/redirect1")?
@@ -1129,9 +1073,8 @@ fn can_limit_redirects_followed() {
     });
 }
 
-#[test]
-fn assert_redirected_to_follows_all_redirects_by_default() {
-    each_case(|case| {
+fn assert_redirected_to_follows_all_redirects_by_default<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .intercept_redirects()
             .visit("/redirect1")?
@@ -1141,9 +1084,8 @@ fn assert_redirected_to_follows_all_redirects_by_default() {
     });
 }
 
-#[test]
-fn assert_redirected_to_can_configure_number_of_redirects_to_follow() {
-    each_case(|case| {
+fn assert_redirected_to_can_configure_number_of_redirects_to_follow<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .intercept_redirects()
             .visit("/redirect1")?
@@ -1153,18 +1095,16 @@ fn assert_redirected_to_can_configure_number_of_redirects_to_follow() {
     });
 }
 
-#[test]
-fn redirects_are_followed_by_default() {
-    each_case(|case| {
+fn redirects_are_followed_by_default<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?.visit("/redirect1")?.assert_on("/page1")?;
 
         Ok(())
     });
 }
 
-#[test]
-fn response_header_assertions() {
-    each_case(|case| {
+fn response_header_assertions<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .visit("/page1")?
             .assert_header_equals("Content-Type", Some("text/html; charset=UTF-8"))?
@@ -1175,9 +1115,8 @@ fn response_header_assertions() {
     });
 }
 
-#[test]
-fn response_status_assertions() {
-    each_case(|case| {
+fn response_status_assertions<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .visit("/page1")?
             .assert_status(200)?
@@ -1188,9 +1127,8 @@ fn response_status_assertions() {
     });
 }
 
-#[test]
-fn can_act_as_user() {
-    each_case(|case| {
+fn can_act_as_user<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .acting_as(user())?
             .visit("/user")?
@@ -1200,9 +1138,8 @@ fn can_act_as_user() {
     });
 }
 
-#[test]
-fn can_check_if_not_authenticated_after_request() {
-    each_case(|case| {
+fn can_check_if_not_authenticated_after_request<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .visit("/page1")?
             .assert_not_authenticated()?
@@ -1212,9 +1149,8 @@ fn can_check_if_not_authenticated_after_request() {
     });
 }
 
-#[test]
-fn content_assertions() {
-    each_case(|case| {
+fn content_assertions<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .visit("/page1")?
             .assert_contains("h1 title")?
@@ -1224,9 +1160,8 @@ fn content_assertions() {
     });
 }
 
-#[test]
-fn html_assertions() {
-    each_case(|case| {
+fn html_assertions<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .visit("/page1")?
             .assert_see("h1 title")?
@@ -1241,9 +1176,8 @@ fn html_assertions() {
     });
 }
 
-#[test]
-fn form_assertions() {
-    each_case(|case| {
+fn form_assertions<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .visit("/page1")?
             .assert_field_equals("Input 1", "input 1")?
@@ -1286,9 +1220,8 @@ fn form_assertions() {
     });
 }
 
-#[test]
-fn link_action() {
-    each_case(|case| {
+fn link_action<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .visit("/page1")?
             .click("a link")?
@@ -1298,9 +1231,8 @@ fn link_action() {
     });
 }
 
-#[test]
-fn click_on_element() {
-    each_case(|case| {
+fn click_on_element<C: BrowserCase>() {
+    C::each(|case| {
         case.browser()?
             .visit("/page1")?
             .click("#link a")?
@@ -1310,9 +1242,8 @@ fn click_on_element() {
     });
 }
 
-#[test]
-fn can_submit_form_with_different_submit_buttons() {
-    each_case(|case| {
+fn can_submit_form_with_different_submit_buttons<C: BrowserCase>() {
+    C::each(|case| {
         // Submit and Submit B, have the same field name but different values
         // Submit C has a different field name (and value)
 
@@ -1342,9 +1273,8 @@ fn can_submit_form_with_different_submit_buttons() {
     });
 }
 
-#[test]
-fn can_submit_filled_form_with_different_submit_buttons() {
-    each_case(|case| {
+fn can_submit_filled_form_with_different_submit_buttons<C: BrowserCase>() {
+    C::each(|case| {
         // Submit and Submit B, have the same field name but different values
         // Submit C has a different field name (and value)
 
@@ -1380,4 +1310,77 @@ fn can_submit_filled_form_with_different_submit_buttons() {
 
         Ok(())
     });
+}
+
+browser_tests! {
+    can_write_to_the_session_before_making_a_request,
+    reading_the_session_before_making_a_request_does_not_start_one,
+    can_read_the_session_written_by_the_application,
+    session_written_by_the_test_is_visible_to_the_application_and_back,
+    using_the_session_keeps_the_existing_session_cookie,
+    fails_if_trying_to_manipulate_exception_page,
+    can_enable_exception_throwing,
+    can_re_enable_catching_exceptions,
+    fails_if_expected_exception_not_thrown,
+    fails_if_acting_after_an_expected_exception,
+    fails_if_reading_the_response_when_the_request_threw,
+    multiple_browsers,
+    assert_on,
+    assert_on_encoded,
+    can_use_current_browser,
+    can_use_components,
+    component_pre_assertions_and_actions_are_called,
+    can_use_crawler,
+    can_use_cookie_jar,
+    can_manipulate_cookies,
+    with_can_accept_multiple_browsers_and_components,
+    exception_thrown_if_asserting_redirected_and_not_intercepting_redirects,
+    exception_thrown_if_asserting_redirected_to_and_not_intercepting_redirects,
+    click_and_intercept,
+    can_use_container_as_typehint,
+    can_make_authentication_assertions,
+    can_login_with_a_form_and_be_remembered,
+    can_enable_the_profiler,
+    extension_saves_the_browser_state_when_a_test_fails,
+    can_profile_multiple_requests,
+    can_access_the_profiler,
+    can_use_data_collector,
+    can_dump_response,
+    can_save_source,
+    can_save_source_as_zip,
+    html_head_assertions,
+    form_actions_by_field_label,
+    form_actions_by_field_id,
+    form_actions_by_field_name,
+    select_field,
+    cannot_attach_file_that_does_not_exist,
+    can_attach_multiple_files,
+    cannot_attach_multiple_files_to_a_non_multiple_input,
+    can_dump_html_element,
+    if_dump_selector_matches_multiple_elements_all_are_dumped,
+    can_access_the_html_crawler,
+    can_get_content,
+    can_get_content_of_an_exception_page,
+    exceptions_are_caught_by_default,
+    can_expect_exception_for_form_submit,
+    can_expect_exception_for_link_click,
+    following_redirect_follows_all_by_default,
+    can_re_enable_following_redirects,
+    calling_follow_redirects_when_the_response_is_a_redirect_follows_the_redirect,
+    calling_follow_redirects_before_a_request_has_been_made_just_enables_following_redirects,
+    can_limit_redirects_followed,
+    assert_redirected_to_follows_all_redirects_by_default,
+    assert_redirected_to_can_configure_number_of_redirects_to_follow,
+    redirects_are_followed_by_default,
+    response_header_assertions,
+    response_status_assertions,
+    can_act_as_user,
+    can_check_if_not_authenticated_after_request,
+    content_assertions,
+    html_assertions,
+    form_assertions,
+    link_action,
+    click_on_element,
+    can_submit_form_with_different_submit_buttons,
+    can_submit_filled_form_with_different_submit_buttons
 }

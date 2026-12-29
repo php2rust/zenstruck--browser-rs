@@ -2,19 +2,24 @@
 //! Upstream: behat/mink src/Session.php
 
 #![expect(
+    clippy::disallowed_types,
     clippy::literal_string_with_formatting_args,
-    reason = "the messages have placeholders"
+    reason = "the elements of the page share the driver; the messages have placeholders"
 )]
 
 mod assert;
+mod browser_kit_driver;
 mod driver;
 mod exception_page;
 
 use std::fmt::Write as _;
 use std::process;
+use std::sync::Arc;
 
 pub use assert::Assert;
-pub use driver::BrowserKitDriver;
+pub use browser_kit_driver::BrowserKitDriver;
+use driver::eventually;
+pub use driver::{Driver, Requests, SharedDriver};
 use php2rs_compatibility_tools::value::{Key, PhpArray, PhpString, Thrown, Value};
 use symfony_dom_crawler::Crawler;
 use symfony_dotenv::Globals;
@@ -23,7 +28,7 @@ use symfony_var_dumper::var_dumper;
 
 use crate::assert::{ExpectedException, context, fail};
 use crate::error::{dom_crawler, is_a, runtime};
-use crate::mink::{DRIVER_EXCEPTION, DocumentElement, WebAssert, driver as driver_exception};
+use crate::mink::{DRIVER_EXCEPTION, DocumentElement, driver as driver_exception};
 use crate::{HttpOptions, Json, Result};
 
 /// The requests and the responses of a browser.
@@ -32,7 +37,7 @@ use crate::{HttpOptions, Json, Result};
 /// when the response is the page of an exception and the method needs another.
 #[derive(Clone, Debug)]
 pub struct Session {
-    driver: BrowserKitDriver,
+    driver: SharedDriver,
 }
 
 /// `Session::varDump($what)`: gives `what` to the handler of the var dumper.
@@ -51,27 +56,35 @@ pub fn var_dump(what: &Value) -> Result<()> {
 impl Session {
     /// `new Session($driver)`.
     #[must_use]
-    pub const fn new(driver: BrowserKitDriver) -> Self {
-        Self { driver }
+    pub fn new(driver: impl Driver + 'static) -> Self {
+        Self {
+            driver: Arc::new(driver),
+        }
     }
 
     /// The driver of the client.
     #[must_use]
-    pub const fn driver(&self) -> &BrowserKitDriver {
-        &self.driver
+    pub fn driver(&self) -> &dyn Driver {
+        &*self.driver
     }
 
     /// The client that makes the requests.
     #[must_use]
-    pub const fn client(&self) -> &SharedClient {
+    pub fn client(&self) -> &SharedClient {
         self.driver.client()
+    }
+
+    /// What `action` gives: again while it fails and the page can still
+    /// change.
+    pub(crate) fn eventually<T>(&self, action: impl Fn(&Self) -> Result<T>) -> Result<T> {
+        eventually(self.driver(), || action(self))
     }
 
     /// The assertions about the page.
     pub fn assert(&self) -> Result<Assert> {
         self.ensure_no_exception()?;
 
-        Ok(Assert::new(WebAssert::new(self.clone())))
+        Ok(Assert::new(self.clone()))
     }
 
     /// The page.
@@ -128,7 +141,9 @@ impl Session {
 
     /// The next request must throw the exception.
     pub fn expect_exception(&self, expected: impl Into<ExpectedException>, message: Option<&str>) {
-        self.driver.expect_exception(expected.into(), message);
+        self.driver
+            .requests()
+            .expect_exception(expected.into(), message);
     }
 
     /// Whether the client makes a response from an exception.
@@ -238,13 +253,13 @@ impl Session {
     }
 
     /// Sets the user of the basic authentication, or removes it.
-    pub fn set_basic_auth(&self, user: Option<&str>, password: &str) {
-        self.driver.set_basic_auth(user, password);
+    pub fn set_basic_auth(&self, user: Option<&str>, password: &str) -> Result<()> {
+        self.driver.set_basic_auth(user, password)
     }
 
     /// Sets a header for the next requests.
-    pub fn set_request_header(&self, name: &str, value: &str) {
-        self.driver.set_request_header(name, value);
+    pub fn set_request_header(&self, name: &str, value: &str) -> Result<()> {
+        self.driver.set_request_header(name, value)
     }
 
     /// The headers of the response.
@@ -310,7 +325,7 @@ impl Session {
         if !self.is_started() {
             return Err(fail("A request has not yet been made.", &PhpArray::new()));
         }
-        if self.driver.last_request_threw_expected_exception() {
+        if self.driver.requests().last_threw_expected_exception() {
             return Err(fail(
                 "The last request threw the expected exception: make another request before \
                  continuing.",
@@ -333,7 +348,7 @@ impl Session {
         }
 
         let crawler = self.driver.crawler()?;
-        let content = self.driver.get_content()?;
+        let content = self.driver.raw_content()?;
         let found = exception_page::find(&crawler, &content.to_string_lossy())?;
 
         found.map_or(Ok(()), |(class, message)| {

@@ -263,239 +263,239 @@ tests/KernelBrowserWebTestCaseTest.php	KernelBrowserWebTestCaseTest::session_wri
 tests/KernelBrowserWebTestCaseTest.php	KernelBrowserWebTestCaseTest::using_the_session_keeps_the_existing_session_cookie	ported	crates/browser/tests/browser_tests.rs::using_the_session_keeps_the_existing_session_cookie
 tests/KernelBrowserWebTestCaseTest.php	KernelBrowserWebTestCaseTest::with_can_accept_multiple_browsers_and_components	ported	crates/browser/tests/browser_tests.rs::with_can_accept_multiple_browsers_and_components
 tests/NormalizationTest.php	NormalizationTest::can_normalize_test_names	ported	crates/browser/tests/normalization_test.rs::can_normalize_test_names
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::a_kernel_exception_does_not_prevent_reusing_the_shared_browser	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::actions_wait_for_elements_that_are_not_there_yet	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::an_expired_wait_preserves_the_assertion_message	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::assert_on	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::assert_on_encoded	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::assert_redirected_to_can_configure_number_of_redirects_to_follow	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::assert_redirected_to_follows_all_redirects_by_default	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::assertions_wait_for_a_delayed_update	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::assertions_wait_for_elements_that_are_not_there_yet	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::calling_follow_redirects_before_a_request_has_been_made_just_enables_following_redirects	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::calling_follow_redirects_when_the_response_is_a_redirect_follows_the_redirect	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_access_the_html_crawler	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_access_the_profiler	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_act_as_user	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_attach_multiple_files	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_check_if_element_is_visible_and_not_visible	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_check_if_not_authenticated_after_request	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_double_click_an_element	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_dump_console_log_with_console_error	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_dump_html_element	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_dump_response	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_enable_exception_throwing	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_enable_the_profiler	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_expect_exception_for_form_submit	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_expect_exception_for_link_click	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_follow_a_link	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_follow_a_link_that_opts_out_of_turbo	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_follow_a_link_to_a_page_that_requires_a_full_reload	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_follow_a_link_with_a_fragment	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_follow_a_redirecting_link	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_follow_a_replace_link	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_follow_an_anchor_link	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_get_content	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_get_content_of_an_exception_page	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_limit_redirects_followed	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_login_with_a_form_and_be_remembered	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_make_authentication_assertions	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_manipulate_cookies	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_profile_multiple_requests	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_re_enable_catching_exceptions	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_re_enable_following_redirects	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_read_the_session_written_by_the_application	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_save_and_dump_console_log_with_an_uncaught_error	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_save_console_log	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_save_source	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_save_source_as_zip	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_submit_a_form_that_redirects_back_to_the_same_page	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_submit_a_get_form	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_submit_a_post_form_that_fails_validation	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_submit_a_post_form_that_redirects	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_submit_filled_form_with_different_submit_buttons	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_submit_form_with_different_submit_buttons	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_take_screenshot	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_use_components	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_use_container_as_typehint	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_use_cookie_jar	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_use_crawler	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_use_current_browser	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_use_data_collector	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_use_playwright_browser_as_typehint	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_wait	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_wait_until_see_in_and_not_see_in	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_wait_until_visible_and_not_visible	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_write_to_the_session_before_making_a_request	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::cannot_attach_file_that_does_not_exist	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::cannot_attach_multiple_files_to_a_non_multiple_input	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::cannot_follow_invisible_link	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::click_and_intercept	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::click_on_element	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::clicks_wait_for_a_link_added_later	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::component_pre_assertions_and_actions_are_called	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::content_assertions	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::context_menu_on_element	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::exception_thrown_if_asserting_redirected_and_not_intercepting_redirects	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::exception_thrown_if_asserting_redirected_to_and_not_intercepting_redirects	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::exceptions_are_caught_by_default	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::extension_saves_a_screenshot_and_console_log_when_a_test_fails	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::extension_saves_the_browser_state_when_a_test_fails	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::fails_if_acting_after_an_expected_exception	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::fails_if_expected_exception_not_thrown	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::fails_if_reading_the_response_when_the_request_threw	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::fails_if_trying_to_manipulate_exception_page	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::following_a_download_link_stays_on_the_page	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::following_redirect_follows_all_by_default	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::form_actions_by_field_id	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::form_actions_by_field_label	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::form_actions_by_field_name	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::form_assertions	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::full_page_navigation_keeps_its_own_timeout	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::html_assertions	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::html_head_assertions	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::if_dump_selector_matches_multiple_elements_all_are_dumped	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::invalid_use_callback_parameter_throws_type_error	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::link_action	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::multiple_browsers	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::negative_assertions_that_already_hold_return_immediately	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::negative_assertions_wait_for_the_element_to_go_away	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::reading_the_session_before_making_a_request_does_not_start_one	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::redirects_are_followed_by_default	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::response_header_assertions	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::response_status_assertions	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::select_field	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::session_written_by_the_test_is_visible_to_the_application_and_back	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::the_actionability_wait_uses_the_configured_timeout	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::the_auto_wait_timeout_is_configurable	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::the_timeout_can_be_changed_at_runtime	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::the_timeout_cannot_be_zero_or_negative	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::using_the_session_keeps_the_existing_session_cookie	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::with_can_accept_multiple_browsers_and_components	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/Session/Playwright/CookieJarTest.php	CookieJarTest::methods_the_browser_cannot_back_throw	n/a: Playwright, a PHP client of a real browser, is not ported	
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::a_kernel_exception_does_not_prevent_reusing_the_shared_browser	ported	crates/browser/tests/playwright_browser_test.rs::a_kernel_exception_does_not_prevent_reusing_the_shared_browser
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::actions_wait_for_elements_that_are_not_there_yet	ported	crates/browser/tests/playwright_waiting_tests.rs::actions_wait_for_elements_that_are_not_there_yet
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::an_expired_wait_preserves_the_assertion_message	ported	crates/browser/tests/playwright_waiting_tests.rs::an_expired_wait_preserves_the_assertion_message
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::assert_on	ported	crates/browser/tests/browser_tests.rs::assert_on
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::assert_on_encoded	ported	crates/browser/tests/browser_tests.rs::assert_on_encoded
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::assert_redirected_to_can_configure_number_of_redirects_to_follow	ported	crates/browser/tests/browser_tests.rs::assert_redirected_to_can_configure_number_of_redirects_to_follow
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::assert_redirected_to_follows_all_redirects_by_default	ported	crates/browser/tests/browser_tests.rs::assert_redirected_to_follows_all_redirects_by_default
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::assertions_wait_for_a_delayed_update	ported	crates/browser/tests/playwright_waiting_tests.rs::assertions_wait_for_a_delayed_update
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::assertions_wait_for_elements_that_are_not_there_yet	ported	crates/browser/tests/playwright_waiting_tests.rs::assertions_wait_for_elements_that_are_not_there_yet
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::calling_follow_redirects_before_a_request_has_been_made_just_enables_following_redirects	ported	crates/browser/tests/browser_tests.rs::calling_follow_redirects_before_a_request_has_been_made_just_enables_following_redirects
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::calling_follow_redirects_when_the_response_is_a_redirect_follows_the_redirect	ported	crates/browser/tests/browser_tests.rs::calling_follow_redirects_when_the_response_is_a_redirect_follows_the_redirect
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_access_the_html_crawler	ported	crates/browser/tests/browser_tests.rs::can_access_the_html_crawler
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_access_the_profiler	ported	crates/browser/tests/browser_tests.rs::can_access_the_profiler
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_act_as_user	ported	crates/browser/tests/browser_tests.rs::can_act_as_user
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_attach_multiple_files	ported	crates/browser/tests/browser_tests.rs::can_attach_multiple_files
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_check_if_element_is_visible_and_not_visible	ported	crates/browser/tests/playwright_browser_test.rs::can_check_if_element_is_visible_and_not_visible
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_check_if_not_authenticated_after_request	ported	crates/browser/tests/browser_tests.rs::can_check_if_not_authenticated_after_request
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_double_click_an_element	ported	crates/browser/tests/playwright_browser_test.rs::can_double_click_an_element
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_dump_console_log_with_console_error	ported	crates/browser/tests/playwright_browser_test.rs::can_dump_console_log_with_console_error
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_dump_html_element	ported	crates/browser/tests/browser_tests.rs::can_dump_html_element
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_dump_response	ported	crates/browser/tests/browser_tests.rs::can_dump_response
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_enable_exception_throwing	ported	crates/browser/tests/browser_tests.rs::can_enable_exception_throwing
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_enable_the_profiler	ported	crates/browser/tests/browser_tests.rs::can_enable_the_profiler
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_expect_exception_for_form_submit	ported	crates/browser/tests/browser_tests.rs::can_expect_exception_for_form_submit
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_expect_exception_for_link_click	ported	crates/browser/tests/browser_tests.rs::can_expect_exception_for_link_click
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_follow_a_link	ported	crates/browser/tests/navigation_tests.rs::can_follow_a_link
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_follow_a_link_that_opts_out_of_turbo	ported	crates/browser/tests/navigation_tests.rs::can_follow_a_link_that_opts_out_of_turbo
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_follow_a_link_to_a_page_that_requires_a_full_reload	ported	crates/browser/tests/navigation_tests.rs::can_follow_a_link_to_a_page_that_requires_a_full_reload
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_follow_a_link_with_a_fragment	ported	crates/browser/tests/navigation_tests.rs::can_follow_a_link_with_a_fragment
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_follow_a_redirecting_link	ported	crates/browser/tests/navigation_tests.rs::can_follow_a_redirecting_link
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_follow_a_replace_link	ported	crates/browser/tests/navigation_tests.rs::can_follow_a_replace_link
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_follow_an_anchor_link	ported	crates/browser/tests/navigation_tests.rs::can_follow_an_anchor_link
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_get_content	ported	crates/browser/tests/browser_tests.rs::can_get_content
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_get_content_of_an_exception_page	ported	crates/browser/tests/browser_tests.rs::can_get_content_of_an_exception_page
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_limit_redirects_followed	ported	crates/browser/tests/browser_tests.rs::can_limit_redirects_followed
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_login_with_a_form_and_be_remembered	ported	crates/browser/tests/browser_tests.rs::can_login_with_a_form_and_be_remembered
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_make_authentication_assertions	ported	crates/browser/tests/browser_tests.rs::can_make_authentication_assertions
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_manipulate_cookies	ported	crates/browser/tests/browser_tests.rs::can_manipulate_cookies
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_profile_multiple_requests	ported	crates/browser/tests/browser_tests.rs::can_profile_multiple_requests
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_re_enable_catching_exceptions	ported	crates/browser/tests/browser_tests.rs::can_re_enable_catching_exceptions
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_re_enable_following_redirects	ported	crates/browser/tests/browser_tests.rs::can_re_enable_following_redirects
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_read_the_session_written_by_the_application	ported	crates/browser/tests/browser_tests.rs::can_read_the_session_written_by_the_application
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_save_and_dump_console_log_with_an_uncaught_error	ported	crates/browser/tests/playwright_browser_test.rs::can_save_and_dump_console_log_with_an_uncaught_error
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_save_console_log	ported	crates/browser/tests/playwright_browser_test.rs::can_save_console_log
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_save_source	ported	crates/browser/tests/browser_tests.rs::can_save_source
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_save_source_as_zip	ported	crates/browser/tests/browser_tests.rs::can_save_source_as_zip
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_submit_a_form_that_redirects_back_to_the_same_page	ported	crates/browser/tests/navigation_tests.rs::can_submit_a_form_that_redirects_back_to_the_same_page
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_submit_a_get_form	ported	crates/browser/tests/navigation_tests.rs::can_submit_a_get_form
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_submit_a_post_form_that_fails_validation	ported	crates/browser/tests/navigation_tests.rs::can_submit_a_post_form_that_fails_validation
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_submit_a_post_form_that_redirects	ported	crates/browser/tests/navigation_tests.rs::can_submit_a_post_form_that_redirects
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_submit_filled_form_with_different_submit_buttons	ported	crates/browser/tests/browser_tests.rs::can_submit_filled_form_with_different_submit_buttons
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_submit_form_with_different_submit_buttons	ported	crates/browser/tests/browser_tests.rs::can_submit_form_with_different_submit_buttons
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_take_screenshot	ported	crates/browser/tests/playwright_browser_test.rs::can_take_screenshot
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_use_components	ported	crates/browser/tests/browser_tests.rs::can_use_components
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_use_container_as_typehint	ported	crates/browser/tests/browser_tests.rs::can_use_container_as_typehint
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_use_cookie_jar	ported	crates/browser/tests/browser_tests.rs::can_use_cookie_jar
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_use_crawler	ported	crates/browser/tests/browser_tests.rs::can_use_crawler
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_use_current_browser	ported	crates/browser/tests/browser_tests.rs::can_use_current_browser
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_use_data_collector	ported	crates/browser/tests/browser_tests.rs::can_use_data_collector
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_use_playwright_browser_as_typehint	ported	crates/browser/tests/playwright_browser_test.rs::can_use_playwright_browser_as_typehint
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_wait	ported	crates/browser/tests/playwright_browser_test.rs::can_wait
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_wait_until_see_in_and_not_see_in	ported	crates/browser/tests/playwright_browser_test.rs::can_wait_until_see_in_and_not_see_in
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_wait_until_visible_and_not_visible	ported	crates/browser/tests/playwright_browser_test.rs::can_wait_until_visible_and_not_visible
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::can_write_to_the_session_before_making_a_request	ported	crates/browser/tests/browser_tests.rs::can_write_to_the_session_before_making_a_request
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::cannot_attach_file_that_does_not_exist	ported	crates/browser/tests/browser_tests.rs::cannot_attach_file_that_does_not_exist
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::cannot_attach_multiple_files_to_a_non_multiple_input	ported	crates/browser/tests/browser_tests.rs::cannot_attach_multiple_files_to_a_non_multiple_input
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::cannot_follow_invisible_link	ported	crates/browser/tests/playwright_browser_test.rs::cannot_follow_invisible_link
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::click_and_intercept	ported	crates/browser/tests/browser_tests.rs::click_and_intercept
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::click_on_element	ported	crates/browser/tests/browser_tests.rs::click_on_element
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::clicks_wait_for_a_link_added_later	ported	crates/browser/tests/playwright_waiting_tests.rs::clicks_wait_for_a_link_added_later
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::component_pre_assertions_and_actions_are_called	ported	crates/browser/tests/browser_tests.rs::component_pre_assertions_and_actions_are_called
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::content_assertions	ported	crates/browser/tests/browser_tests.rs::content_assertions
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::context_menu_on_element	ported	crates/browser/tests/playwright_browser_test.rs::context_menu_on_element
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::exception_thrown_if_asserting_redirected_and_not_intercepting_redirects	ported	crates/browser/tests/browser_tests.rs::exception_thrown_if_asserting_redirected_and_not_intercepting_redirects
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::exception_thrown_if_asserting_redirected_to_and_not_intercepting_redirects	ported	crates/browser/tests/browser_tests.rs::exception_thrown_if_asserting_redirected_to_and_not_intercepting_redirects
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::exceptions_are_caught_by_default	ported	crates/browser/tests/browser_tests.rs::exceptions_are_caught_by_default
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::extension_saves_a_screenshot_and_console_log_when_a_test_fails	ported	crates/browser/tests/playwright_browser_test.rs::extension_saves_a_screenshot_and_console_log_when_a_test_fails
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::extension_saves_the_browser_state_when_a_test_fails	ported	crates/browser/tests/browser_tests.rs::extension_saves_the_browser_state_when_a_test_fails
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::fails_if_acting_after_an_expected_exception	ported	crates/browser/tests/browser_tests.rs::fails_if_acting_after_an_expected_exception
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::fails_if_expected_exception_not_thrown	ported	crates/browser/tests/browser_tests.rs::fails_if_expected_exception_not_thrown
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::fails_if_reading_the_response_when_the_request_threw	ported	crates/browser/tests/browser_tests.rs::fails_if_reading_the_response_when_the_request_threw
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::fails_if_trying_to_manipulate_exception_page	ported	crates/browser/tests/browser_tests.rs::fails_if_trying_to_manipulate_exception_page
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::following_a_download_link_stays_on_the_page	ported	crates/browser/tests/navigation_tests.rs::following_a_download_link_stays_on_the_page
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::following_redirect_follows_all_by_default	ported	crates/browser/tests/browser_tests.rs::following_redirect_follows_all_by_default
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::form_actions_by_field_id	ported	crates/browser/tests/browser_tests.rs::form_actions_by_field_id
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::form_actions_by_field_label	ported	crates/browser/tests/browser_tests.rs::form_actions_by_field_label
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::form_actions_by_field_name	ported	crates/browser/tests/browser_tests.rs::form_actions_by_field_name
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::form_assertions	ported	crates/browser/tests/browser_tests.rs::form_assertions
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::full_page_navigation_keeps_its_own_timeout	ported	crates/browser/tests/playwright_waiting_tests.rs::full_page_navigation_keeps_its_own_timeout
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::html_assertions	ported	crates/browser/tests/browser_tests.rs::html_assertions
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::html_head_assertions	ported	crates/browser/tests/browser_tests.rs::html_head_assertions
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::if_dump_selector_matches_multiple_elements_all_are_dumped	ported	crates/browser/tests/browser_tests.rs::if_dump_selector_matches_multiple_elements_all_are_dumped
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::invalid_use_callback_parameter_throws_type_error	n/a: the compiler refuses a callback with another type of parameter	
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::link_action	ported	crates/browser/tests/browser_tests.rs::link_action
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::multiple_browsers	ported	crates/browser/tests/browser_tests.rs::multiple_browsers
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::negative_assertions_that_already_hold_return_immediately	ported	crates/browser/tests/playwright_waiting_tests.rs::negative_assertions_that_already_hold_return_immediately
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::negative_assertions_wait_for_the_element_to_go_away	ported	crates/browser/tests/playwright_waiting_tests.rs::negative_assertions_wait_for_the_element_to_go_away
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::reading_the_session_before_making_a_request_does_not_start_one	ported	crates/browser/tests/browser_tests.rs::reading_the_session_before_making_a_request_does_not_start_one
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::redirects_are_followed_by_default	ported	crates/browser/tests/browser_tests.rs::redirects_are_followed_by_default
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::response_header_assertions	ported	crates/browser/tests/browser_tests.rs::response_header_assertions
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::response_status_assertions	ported	crates/browser/tests/browser_tests.rs::response_status_assertions
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::select_field	ported	crates/browser/tests/browser_tests.rs::select_field
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::session_written_by_the_test_is_visible_to_the_application_and_back	ported	crates/browser/tests/browser_tests.rs::session_written_by_the_test_is_visible_to_the_application_and_back
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::the_actionability_wait_uses_the_configured_timeout	ported	crates/browser/tests/playwright_waiting_tests.rs::the_actionability_wait_uses_the_configured_timeout
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::the_auto_wait_timeout_is_configurable	ported	crates/browser/tests/playwright_waiting_tests.rs::the_auto_wait_timeout_is_configurable
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::the_timeout_can_be_changed_at_runtime	ported	crates/browser/tests/playwright_waiting_tests.rs::the_timeout_can_be_changed_at_runtime
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::the_timeout_cannot_be_zero_or_negative	ported	crates/browser/tests/playwright_waiting_tests.rs::the_timeout_cannot_be_zero_or_negative
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::using_the_session_keeps_the_existing_session_cookie	ported	crates/browser/tests/browser_tests.rs::using_the_session_keeps_the_existing_session_cookie
+tests/PlaywrightBrowserTest.php	PlaywrightBrowserTest::with_can_accept_multiple_browsers_and_components	ported	crates/browser/tests/browser_tests.rs::with_can_accept_multiple_browsers_and_components
+tests/Session/Playwright/CookieJarTest.php	CookieJarTest::methods_the_browser_cannot_back_throw	n/a: these methods work on a copy of the cookies of the browser	
 tests/SessionTest.php	SessionTest::exception_page_diagnostics_identify_the_exception	ported	crates/browser/src/session/exception_page.rs::exception_page_diagnostics_identify_the_exception
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::a_kernel_exception_does_not_prevent_reusing_the_shared_browser	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::actions_wait_for_elements_that_are_not_there_yet	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::advancing_frame_updates_the_url	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::an_expired_wait_preserves_the_assertion_message	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::assert_on	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::assert_on_encoded	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::assert_redirected_to_can_configure_number_of_redirects_to_follow	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::assert_redirected_to_follows_all_redirects_by_default	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::assertions_wait_for_a_delayed_update	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::assertions_wait_for_elements_that_are_not_there_yet	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::calling_follow_redirects_before_a_request_has_been_made_just_enables_following_redirects	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::calling_follow_redirects_when_the_response_is_a_redirect_follows_the_redirect	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_accept_a_turbo_confirmation	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_access_the_html_crawler	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_access_the_profiler	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_act_as_user	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_attach_multiple_files	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_check_if_element_is_visible_and_not_visible	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_check_if_not_authenticated_after_request	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_double_click_an_element	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_dump_console_log_with_console_error	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_dump_html_element	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_dump_response	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_enable_exception_throwing	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_enable_the_profiler	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_expect_exception_for_form_submit	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_expect_exception_for_link_click	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_follow_a_link	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_follow_a_link_that_opts_out_of_turbo	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_follow_a_link_to_a_page_that_requires_a_full_reload	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_follow_a_link_with_a_fragment	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_follow_a_redirecting_link	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_follow_a_replace_link	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_follow_a_turbo_method_link	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_follow_an_anchor_link	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_get_content	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_get_content_of_an_exception_page	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_limit_redirects_followed	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_login_with_a_form_and_be_remembered	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_make_authentication_assertions	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_manipulate_cookies	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_profile_multiple_requests	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_re_enable_catching_exceptions	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_re_enable_following_redirects	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_read_the_session_written_by_the_application	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_save_and_dump_console_log_with_an_uncaught_error	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_save_console_log	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_save_source	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_save_source_as_zip	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_submit_a_form_inside_a_frame	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_submit_a_form_that_redirects_back_to_the_same_page	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_submit_a_get_form	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_submit_a_post_form_that_fails_validation	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_submit_a_post_form_that_redirects	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_submit_filled_form_with_different_submit_buttons	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_submit_form_with_different_submit_buttons	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_take_screenshot	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_use_components	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_use_container_as_typehint	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_use_cookie_jar	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_use_crawler	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_use_current_browser	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_use_data_collector	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_use_playwright_browser_as_typehint	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_wait	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_wait_until_see_in_and_not_see_in	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_wait_until_visible_and_not_visible	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_write_to_the_session_before_making_a_request	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::cannot_attach_file_that_does_not_exist	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::cannot_attach_multiple_files_to_a_non_multiple_input	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::cannot_follow_invisible_link	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::click_and_intercept	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::click_on_element	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::clicks_wait_for_a_link_added_later	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::component_pre_assertions_and_actions_are_called	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::content_assertions	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::context_menu_on_element	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::eager_frame_loads_its_source	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::exception_thrown_if_asserting_redirected_and_not_intercepting_redirects	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::exception_thrown_if_asserting_redirected_to_and_not_intercepting_redirects	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::exceptions_are_caught_by_default	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::extension_saves_a_screenshot_and_console_log_when_a_test_fails	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::extension_saves_the_browser_state_when_a_test_fails	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::fails_if_acting_after_an_expected_exception	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::fails_if_expected_exception_not_thrown	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::fails_if_reading_the_response_when_the_request_threw	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::fails_if_trying_to_manipulate_exception_page	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::following_a_download_link_stays_on_the_page	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::following_redirect_follows_all_by_default	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::form_actions_by_field_id	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::form_actions_by_field_label	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::form_actions_by_field_name	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::form_assertions	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::form_response_can_stream_a_page_refresh	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::form_response_can_stream_a_removal	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::form_response_can_stream_into_the_page	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::frame_missing_from_the_response_shows_an_error	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::full_page_navigation_keeps_its_own_timeout	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::html_assertions	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::html_head_assertions	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::if_dump_selector_matches_multiple_elements_all_are_dumped	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::invalid_use_callback_parameter_throws_type_error	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::lazy_frame_loads_its_source_when_scrolled_into_view	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::link_action	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::link_inside_a_frame_can_target_the_whole_page	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::link_inside_a_frame_only_updates_the_frame	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::link_outside_a_frame_can_target_it	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::multiple_browsers	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::negative_assertions_that_already_hold_return_immediately	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::negative_assertions_wait_for_the_element_to_go_away	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::reading_the_session_before_making_a_request_does_not_start_one	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::redirects_are_followed_by_default	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::response_header_assertions	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::response_status_assertions	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::select_field	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::session_written_by_the_test_is_visible_to_the_application_and_back	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::stream_element_added_to_the_page_is_applied	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::the_actionability_wait_uses_the_configured_timeout	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::the_auto_wait_timeout_is_configurable	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::the_timeout_can_be_changed_at_runtime	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::the_timeout_cannot_be_zero_or_negative	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::turbo_is_loaded	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::using_the_session_keeps_the_existing_session_cookie	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::visits_keep_permanent_elements	n/a: Playwright, a PHP client of a real browser, is not ported	
-tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::with_can_accept_multiple_browsers_and_components	n/a: Playwright, a PHP client of a real browser, is not ported	
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::a_kernel_exception_does_not_prevent_reusing_the_shared_browser	ported	crates/browser/tests/playwright_browser_test.rs::a_kernel_exception_does_not_prevent_reusing_the_shared_browser
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::actions_wait_for_elements_that_are_not_there_yet	ported	crates/browser/tests/playwright_waiting_tests.rs::actions_wait_for_elements_that_are_not_there_yet
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::advancing_frame_updates_the_url	ported	crates/browser/tests/turbo_playwright_browser_test.rs::advancing_frame_updates_the_url
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::an_expired_wait_preserves_the_assertion_message	ported	crates/browser/tests/playwright_waiting_tests.rs::an_expired_wait_preserves_the_assertion_message
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::assert_on	ported	crates/browser/tests/browser_tests.rs::assert_on
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::assert_on_encoded	ported	crates/browser/tests/browser_tests.rs::assert_on_encoded
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::assert_redirected_to_can_configure_number_of_redirects_to_follow	ported	crates/browser/tests/browser_tests.rs::assert_redirected_to_can_configure_number_of_redirects_to_follow
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::assert_redirected_to_follows_all_redirects_by_default	ported	crates/browser/tests/browser_tests.rs::assert_redirected_to_follows_all_redirects_by_default
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::assertions_wait_for_a_delayed_update	ported	crates/browser/tests/playwright_waiting_tests.rs::assertions_wait_for_a_delayed_update
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::assertions_wait_for_elements_that_are_not_there_yet	ported	crates/browser/tests/playwright_waiting_tests.rs::assertions_wait_for_elements_that_are_not_there_yet
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::calling_follow_redirects_before_a_request_has_been_made_just_enables_following_redirects	ported	crates/browser/tests/browser_tests.rs::calling_follow_redirects_before_a_request_has_been_made_just_enables_following_redirects
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::calling_follow_redirects_when_the_response_is_a_redirect_follows_the_redirect	ported	crates/browser/tests/browser_tests.rs::calling_follow_redirects_when_the_response_is_a_redirect_follows_the_redirect
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_accept_a_turbo_confirmation	ported	crates/browser/tests/turbo_playwright_browser_test.rs::can_accept_a_turbo_confirmation
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_access_the_html_crawler	ported	crates/browser/tests/browser_tests.rs::can_access_the_html_crawler
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_access_the_profiler	ported	crates/browser/tests/browser_tests.rs::can_access_the_profiler
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_act_as_user	ported	crates/browser/tests/browser_tests.rs::can_act_as_user
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_attach_multiple_files	ported	crates/browser/tests/browser_tests.rs::can_attach_multiple_files
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_check_if_element_is_visible_and_not_visible	ported	crates/browser/tests/playwright_browser_test.rs::can_check_if_element_is_visible_and_not_visible
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_check_if_not_authenticated_after_request	ported	crates/browser/tests/browser_tests.rs::can_check_if_not_authenticated_after_request
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_double_click_an_element	ported	crates/browser/tests/playwright_browser_test.rs::can_double_click_an_element
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_dump_console_log_with_console_error	ported	crates/browser/tests/playwright_browser_test.rs::can_dump_console_log_with_console_error
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_dump_html_element	ported	crates/browser/tests/browser_tests.rs::can_dump_html_element
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_dump_response	ported	crates/browser/tests/browser_tests.rs::can_dump_response
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_enable_exception_throwing	ported	crates/browser/tests/browser_tests.rs::can_enable_exception_throwing
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_enable_the_profiler	ported	crates/browser/tests/browser_tests.rs::can_enable_the_profiler
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_expect_exception_for_form_submit	ported	crates/browser/tests/browser_tests.rs::can_expect_exception_for_form_submit
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_expect_exception_for_link_click	ported	crates/browser/tests/browser_tests.rs::can_expect_exception_for_link_click
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_follow_a_link	ported	crates/browser/tests/navigation_tests.rs::can_follow_a_link
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_follow_a_link_that_opts_out_of_turbo	ported	crates/browser/tests/navigation_tests.rs::can_follow_a_link_that_opts_out_of_turbo
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_follow_a_link_to_a_page_that_requires_a_full_reload	ported	crates/browser/tests/navigation_tests.rs::can_follow_a_link_to_a_page_that_requires_a_full_reload
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_follow_a_link_with_a_fragment	ported	crates/browser/tests/navigation_tests.rs::can_follow_a_link_with_a_fragment
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_follow_a_redirecting_link	ported	crates/browser/tests/navigation_tests.rs::can_follow_a_redirecting_link
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_follow_a_replace_link	ported	crates/browser/tests/navigation_tests.rs::can_follow_a_replace_link
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_follow_a_turbo_method_link	ported	crates/browser/tests/turbo_playwright_browser_test.rs::can_follow_a_turbo_method_link
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_follow_an_anchor_link	ported	crates/browser/tests/navigation_tests.rs::can_follow_an_anchor_link
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_get_content	ported	crates/browser/tests/browser_tests.rs::can_get_content
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_get_content_of_an_exception_page	ported	crates/browser/tests/browser_tests.rs::can_get_content_of_an_exception_page
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_limit_redirects_followed	ported	crates/browser/tests/browser_tests.rs::can_limit_redirects_followed
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_login_with_a_form_and_be_remembered	ported	crates/browser/tests/browser_tests.rs::can_login_with_a_form_and_be_remembered
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_make_authentication_assertions	ported	crates/browser/tests/browser_tests.rs::can_make_authentication_assertions
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_manipulate_cookies	ported	crates/browser/tests/browser_tests.rs::can_manipulate_cookies
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_profile_multiple_requests	ported	crates/browser/tests/browser_tests.rs::can_profile_multiple_requests
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_re_enable_catching_exceptions	ported	crates/browser/tests/browser_tests.rs::can_re_enable_catching_exceptions
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_re_enable_following_redirects	ported	crates/browser/tests/browser_tests.rs::can_re_enable_following_redirects
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_read_the_session_written_by_the_application	ported	crates/browser/tests/browser_tests.rs::can_read_the_session_written_by_the_application
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_save_and_dump_console_log_with_an_uncaught_error	ported	crates/browser/tests/playwright_browser_test.rs::can_save_and_dump_console_log_with_an_uncaught_error
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_save_console_log	ported	crates/browser/tests/playwright_browser_test.rs::can_save_console_log
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_save_source	ported	crates/browser/tests/browser_tests.rs::can_save_source
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_save_source_as_zip	ported	crates/browser/tests/browser_tests.rs::can_save_source_as_zip
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_submit_a_form_inside_a_frame	ported	crates/browser/tests/turbo_playwright_browser_test.rs::can_submit_a_form_inside_a_frame
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_submit_a_form_that_redirects_back_to_the_same_page	ported	crates/browser/tests/navigation_tests.rs::can_submit_a_form_that_redirects_back_to_the_same_page
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_submit_a_get_form	ported	crates/browser/tests/navigation_tests.rs::can_submit_a_get_form
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_submit_a_post_form_that_fails_validation	ported	crates/browser/tests/navigation_tests.rs::can_submit_a_post_form_that_fails_validation
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_submit_a_post_form_that_redirects	ported	crates/browser/tests/navigation_tests.rs::can_submit_a_post_form_that_redirects
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_submit_filled_form_with_different_submit_buttons	ported	crates/browser/tests/browser_tests.rs::can_submit_filled_form_with_different_submit_buttons
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_submit_form_with_different_submit_buttons	ported	crates/browser/tests/browser_tests.rs::can_submit_form_with_different_submit_buttons
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_take_screenshot	ported	crates/browser/tests/playwright_browser_test.rs::can_take_screenshot
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_use_components	ported	crates/browser/tests/browser_tests.rs::can_use_components
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_use_container_as_typehint	ported	crates/browser/tests/browser_tests.rs::can_use_container_as_typehint
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_use_cookie_jar	ported	crates/browser/tests/browser_tests.rs::can_use_cookie_jar
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_use_crawler	ported	crates/browser/tests/browser_tests.rs::can_use_crawler
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_use_current_browser	ported	crates/browser/tests/browser_tests.rs::can_use_current_browser
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_use_data_collector	ported	crates/browser/tests/browser_tests.rs::can_use_data_collector
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_use_playwright_browser_as_typehint	ported	crates/browser/tests/playwright_browser_test.rs::can_use_playwright_browser_as_typehint
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_wait	ported	crates/browser/tests/playwright_browser_test.rs::can_wait
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_wait_until_see_in_and_not_see_in	ported	crates/browser/tests/playwright_browser_test.rs::can_wait_until_see_in_and_not_see_in
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_wait_until_visible_and_not_visible	ported	crates/browser/tests/playwright_browser_test.rs::can_wait_until_visible_and_not_visible
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::can_write_to_the_session_before_making_a_request	ported	crates/browser/tests/browser_tests.rs::can_write_to_the_session_before_making_a_request
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::cannot_attach_file_that_does_not_exist	ported	crates/browser/tests/browser_tests.rs::cannot_attach_file_that_does_not_exist
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::cannot_attach_multiple_files_to_a_non_multiple_input	ported	crates/browser/tests/browser_tests.rs::cannot_attach_multiple_files_to_a_non_multiple_input
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::cannot_follow_invisible_link	ported	crates/browser/tests/playwright_browser_test.rs::cannot_follow_invisible_link
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::click_and_intercept	ported	crates/browser/tests/browser_tests.rs::click_and_intercept
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::click_on_element	ported	crates/browser/tests/browser_tests.rs::click_on_element
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::clicks_wait_for_a_link_added_later	ported	crates/browser/tests/playwright_waiting_tests.rs::clicks_wait_for_a_link_added_later
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::component_pre_assertions_and_actions_are_called	ported	crates/browser/tests/browser_tests.rs::component_pre_assertions_and_actions_are_called
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::content_assertions	ported	crates/browser/tests/browser_tests.rs::content_assertions
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::context_menu_on_element	ported	crates/browser/tests/playwright_browser_test.rs::context_menu_on_element
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::eager_frame_loads_its_source	ported	crates/browser/tests/turbo_playwright_browser_test.rs::eager_frame_loads_its_source
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::exception_thrown_if_asserting_redirected_and_not_intercepting_redirects	ported	crates/browser/tests/browser_tests.rs::exception_thrown_if_asserting_redirected_and_not_intercepting_redirects
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::exception_thrown_if_asserting_redirected_to_and_not_intercepting_redirects	ported	crates/browser/tests/browser_tests.rs::exception_thrown_if_asserting_redirected_to_and_not_intercepting_redirects
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::exceptions_are_caught_by_default	ported	crates/browser/tests/browser_tests.rs::exceptions_are_caught_by_default
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::extension_saves_a_screenshot_and_console_log_when_a_test_fails	ported	crates/browser/tests/playwright_browser_test.rs::extension_saves_a_screenshot_and_console_log_when_a_test_fails
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::extension_saves_the_browser_state_when_a_test_fails	ported	crates/browser/tests/browser_tests.rs::extension_saves_the_browser_state_when_a_test_fails
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::fails_if_acting_after_an_expected_exception	ported	crates/browser/tests/browser_tests.rs::fails_if_acting_after_an_expected_exception
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::fails_if_expected_exception_not_thrown	ported	crates/browser/tests/browser_tests.rs::fails_if_expected_exception_not_thrown
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::fails_if_reading_the_response_when_the_request_threw	ported	crates/browser/tests/browser_tests.rs::fails_if_reading_the_response_when_the_request_threw
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::fails_if_trying_to_manipulate_exception_page	ported	crates/browser/tests/browser_tests.rs::fails_if_trying_to_manipulate_exception_page
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::following_a_download_link_stays_on_the_page	ported	crates/browser/tests/navigation_tests.rs::following_a_download_link_stays_on_the_page
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::following_redirect_follows_all_by_default	ported	crates/browser/tests/browser_tests.rs::following_redirect_follows_all_by_default
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::form_actions_by_field_id	ported	crates/browser/tests/browser_tests.rs::form_actions_by_field_id
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::form_actions_by_field_label	ported	crates/browser/tests/browser_tests.rs::form_actions_by_field_label
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::form_actions_by_field_name	ported	crates/browser/tests/browser_tests.rs::form_actions_by_field_name
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::form_assertions	ported	crates/browser/tests/browser_tests.rs::form_assertions
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::form_response_can_stream_a_page_refresh	ported	crates/browser/tests/turbo_playwright_browser_test.rs::form_response_can_stream_a_page_refresh
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::form_response_can_stream_a_removal	ported	crates/browser/tests/turbo_playwright_browser_test.rs::form_response_can_stream_a_removal
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::form_response_can_stream_into_the_page	ported	crates/browser/tests/turbo_playwright_browser_test.rs::form_response_can_stream_into_the_page
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::frame_missing_from_the_response_shows_an_error	ported	crates/browser/tests/turbo_playwright_browser_test.rs::frame_missing_from_the_response_shows_an_error
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::full_page_navigation_keeps_its_own_timeout	ported	crates/browser/tests/playwright_waiting_tests.rs::full_page_navigation_keeps_its_own_timeout
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::html_assertions	ported	crates/browser/tests/browser_tests.rs::html_assertions
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::html_head_assertions	ported	crates/browser/tests/browser_tests.rs::html_head_assertions
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::if_dump_selector_matches_multiple_elements_all_are_dumped	ported	crates/browser/tests/browser_tests.rs::if_dump_selector_matches_multiple_elements_all_are_dumped
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::invalid_use_callback_parameter_throws_type_error	n/a: the compiler refuses a callback with another type of parameter	
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::lazy_frame_loads_its_source_when_scrolled_into_view	ported	crates/browser/tests/turbo_playwright_browser_test.rs::lazy_frame_loads_its_source_when_scrolled_into_view
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::link_action	ported	crates/browser/tests/browser_tests.rs::link_action
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::link_inside_a_frame_can_target_the_whole_page	ported	crates/browser/tests/turbo_playwright_browser_test.rs::link_inside_a_frame_can_target_the_whole_page
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::link_inside_a_frame_only_updates_the_frame	ported	crates/browser/tests/turbo_playwright_browser_test.rs::link_inside_a_frame_only_updates_the_frame
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::link_outside_a_frame_can_target_it	ported	crates/browser/tests/turbo_playwright_browser_test.rs::link_outside_a_frame_can_target_it
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::multiple_browsers	ported	crates/browser/tests/browser_tests.rs::multiple_browsers
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::negative_assertions_that_already_hold_return_immediately	ported	crates/browser/tests/playwright_waiting_tests.rs::negative_assertions_that_already_hold_return_immediately
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::negative_assertions_wait_for_the_element_to_go_away	ported	crates/browser/tests/playwright_waiting_tests.rs::negative_assertions_wait_for_the_element_to_go_away
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::reading_the_session_before_making_a_request_does_not_start_one	ported	crates/browser/tests/browser_tests.rs::reading_the_session_before_making_a_request_does_not_start_one
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::redirects_are_followed_by_default	ported	crates/browser/tests/browser_tests.rs::redirects_are_followed_by_default
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::response_header_assertions	ported	crates/browser/tests/browser_tests.rs::response_header_assertions
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::response_status_assertions	ported	crates/browser/tests/browser_tests.rs::response_status_assertions
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::select_field	ported	crates/browser/tests/browser_tests.rs::select_field
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::session_written_by_the_test_is_visible_to_the_application_and_back	ported	crates/browser/tests/browser_tests.rs::session_written_by_the_test_is_visible_to_the_application_and_back
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::stream_element_added_to_the_page_is_applied	ported	crates/browser/tests/turbo_playwright_browser_test.rs::stream_element_added_to_the_page_is_applied
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::the_actionability_wait_uses_the_configured_timeout	ported	crates/browser/tests/playwright_waiting_tests.rs::the_actionability_wait_uses_the_configured_timeout
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::the_auto_wait_timeout_is_configurable	ported	crates/browser/tests/playwright_waiting_tests.rs::the_auto_wait_timeout_is_configurable
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::the_timeout_can_be_changed_at_runtime	ported	crates/browser/tests/playwright_waiting_tests.rs::the_timeout_can_be_changed_at_runtime
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::the_timeout_cannot_be_zero_or_negative	ported	crates/browser/tests/playwright_waiting_tests.rs::the_timeout_cannot_be_zero_or_negative
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::turbo_is_loaded	ported	crates/browser/tests/turbo_playwright_browser_test.rs::turbo_is_loaded
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::using_the_session_keeps_the_existing_session_cookie	ported	crates/browser/tests/browser_tests.rs::using_the_session_keeps_the_existing_session_cookie
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::visits_keep_permanent_elements	ported	crates/browser/tests/turbo_playwright_browser_test.rs::visits_keep_permanent_elements
+tests/TurboPlaywrightBrowserTest.php	TurboPlaywrightBrowserTest::with_can_accept_multiple_browsers_and_components	ported	crates/browser/tests/browser_tests.rs::with_can_accept_multiple_browsers_and_components

@@ -12,6 +12,11 @@ use symfony_dom_crawler::Error as DomCrawlerError;
 use symfony_http_kernel::program;
 
 use crate::mink::MINK_PARENTS;
+#[cfg(feature = "playwright")]
+use crate::playwright::PLAYWRIGHT_PARENTS;
+
+#[cfg(not(feature = "playwright"))]
+const PLAYWRIGHT_PARENTS: &[(&str, &str)] = &[];
 
 /// The result of the browser's methods.
 pub type Result<T> = result::Result<T, Thrown>;
@@ -94,6 +99,7 @@ pub fn is_a(thrown: &Thrown, class: &str) -> bool {
         let parent = PARENTS
             .iter()
             .chain(MINK_PARENTS)
+            .chain(PLAYWRIGHT_PARENTS)
             .find(|(name, _)| name.eq_ignore_ascii_case(current))
             .map(|(_, parent)| *parent)
             .or_else(|| {
