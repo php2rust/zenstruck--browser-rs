@@ -28,7 +28,6 @@ use crate::api_browser::json;
 use crate::assert::fail;
 use crate::browser::{container, http_session, profile};
 use crate::class::KERNEL_BROWSER;
-use crate::error::browser_kit;
 use crate::kernel_browser::deprecated_method;
 use crate::{Browser, Component, CookieJar, Json, Result};
 
@@ -54,16 +53,13 @@ impl<B: Browser> Argument<Self> for B {
 
 impl<B: Browser> Argument<B> for Crawler {
     fn resolve(browser: &B) -> Result<Self> {
-        browser
-            .client()
-            .with(|client| client.get_crawler().cloned())
-            .map_err(browser_kit)
+        browser.session().driver().client_crawler()
     }
 }
 
 impl<B: Browser> Argument<B> for CookieJar {
     fn resolve(browser: &B) -> Result<Self> {
-        Ok(Self::new(browser.client().clone()))
+        Ok(browser.session().driver().cookie_jar())
     }
 }
 

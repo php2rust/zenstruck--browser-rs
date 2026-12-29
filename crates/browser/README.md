@@ -32,6 +32,28 @@ case.api_browser(&none, &none)?
 
 A failed assertion is an `Err`, with the message of PHP.
 
+## A real browser
+
+The feature `playwright` adds `PlaywrightBrowser`, which controls Chromium, Firefox or WebKit
+with [playwright-rs](https://crates.io/crates/playwright-rs). The kernel handles the requests
+of the page in the process of the test, so that no server is necessary:
+
+```rust,ignore
+case.playwright_browser()?
+    .visit("/page1")?
+    .click("Open")?
+    .wait_until_visible("#dialog")?
+    .take_screenshot("dialog.png")?;
+```
+
+The build script of `playwright-rs` downloads the Playwright driver (a Node.js program) into the
+cache folder of the user. `PLAYWRIGHT_SKIP_DRIVER_DOWNLOAD` stops this, and
+`PLAYWRIGHT_DRIVER_PATH` names another driver. These variables of the environment select the
+browser: `PLAYWRIGHT_BROWSER` (`chromium`, `firefox`, `webkit`), `PLAYWRIGHT_CHANNEL` (an
+installed browser, such as `chrome`), `PLAYWRIGHT_HEADLESS` and `PLAYWRIGHT_WS_ENDPOINT`.
+`playwright_browser_with()` takes the other options of PHP's `PlaywrightBundle`, such as the
+folders with the assets.
+
 [The differences from PHP](https://github.com/php2rust/zenstruck--browser-rs/blob/main/docs/differences.md) are in the repository.
 
 Unofficial; not affiliated with or endorsed by the authors of zenstruck/browser. MIT License,

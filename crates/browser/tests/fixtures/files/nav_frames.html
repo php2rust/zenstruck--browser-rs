@@ -1,0 +1,24 @@
+<p>outside frame</p>
+<turbo-frame id="frame1">
+    <a href="/nav/frames/content">frame link</a>
+</turbo-frame>
+<a href="/nav/frames/content" data-turbo-frame="frame1">outside link targeting frame</a>
+<turbo-frame id="top-frame">
+    <a href="/nav/target" data-turbo-frame="_top">top link</a>
+</turbo-frame>
+<turbo-frame id="advance-frame" data-turbo-action="advance">
+    <a href="/nav/frames/content">advancing frame link</a>
+</turbo-frame>
+<turbo-frame id="missing-frame">
+    <a href="/nav/target">missing frame link</a>
+</turbo-frame>
+<turbo-frame id="form-frame">
+    <form action="/nav/frames/form" method="post">
+        <label for="frame-title">Frame Title</label>
+        <input id="frame-title" name="title" type="text">
+        <button>save in frame</button>
+    </form>
+</turbo-frame>
+<turbo-frame id="eager-frame" src="/nav/frames/content">eager frame loading</turbo-frame>
+<div style="height: 3000px"></div>
+<turbo-frame id="lazy-frame" src="/nav/frames/content" loading="lazy">lazy frame loading</turbo-frame>

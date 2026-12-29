@@ -12,7 +12,7 @@
     reason = "the kernel API shares bundles, containers and the class registry (Arc)"
 )]
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::path::Path;
 use std::sync::{Arc, LazyLock, Once};
 use std::{fs, result};
@@ -51,6 +51,8 @@ use symfony_security_bundle::services::object::ServiceObject;
 use symfony_security_bundle::{Security, SecurityBundle};
 use symfony_security_core::user::user_interface::PasswordAuthenticatedUserInterface;
 
+use super::navigation;
+
 pub const CLASS: &str = "Zenstruck\\Browser\\Tests\\Fixture\\Kernel";
 pub const CUSTOM_EXCEPTION: &str = "Zenstruck\\Browser\\Tests\\Fixture\\CustomException";
 const REQUEST: &str = "Symfony\\Component\\HttpFoundation\\Request";
@@ -88,13 +90,6 @@ fn strings(value: &Json) -> Vec<String> {
 fn platform() -> Platform {
     Platform {
         extensions: strings(&DATA["platform"]["extensions"]),
-        openssl_ciphers: DATA["platform"]["openssl_ciphers"]
-            .as_object()
-            .expect("openssl_ciphers")
-            .iter()
-            .map(|(name, value)| (name.clone(), value.as_i64().expect("a cipher")))
-            .collect(),
-        ..Platform::default()
     }
 }
 
@@ -157,19 +152,20 @@ fn classes(root: &str) -> ClassRegistry {
     registry
 }
 
-type Action = result::Result<Response, Throwable>;
+pub(super) type Action<T = Response> = result::Result<T, Throwable>;
 
-fn http(error: HttpError) -> Throwable {
+pub(super) fn http(error: HttpError) -> Throwable {
     Arc::new(error)
 }
 
 /// A public method of the kernel.
-fn action(
+pub(super) fn action(
+    class: &str,
     name: &str,
     parameters: Vec<Parameter>,
     body: impl Fn(&[Value]) -> Action + Send + Sync + 'static,
 ) -> Method {
-    let full_name = format!("{CLASS}::{name}");
+    let full_name = format!("{class}::{name}");
     let message = format!("Non-static method {full_name}() cannot be called statically");
     let unbound = Controller::new(move |_| {
         Err(PhpException::new(PhpClass::Error, message.clone()).throwable())
@@ -183,8 +179,9 @@ fn action(
 }
 
 /// A public method of the kernel with the parameter `Request $request`.
-fn request_action(name: &str, body: fn(&mut Request) -> Action) -> Method {
+pub(super) fn request_action(class: &str, name: &str, body: fn(&mut Request) -> Action) -> Method {
     action(
+        class,
         name,
         vec![Parameter::new("request").typed(REQUEST)],
         move |arguments| {
@@ -195,16 +192,33 @@ fn request_action(name: &str, body: fn(&mut Request) -> Action) -> Method {
 }
 
 fn respond(content: impl Into<PhpString>, content_type: Option<&str>) -> Action {
+    let content = inject_turbo(content.into(), content_type);
     let headers = content_type.map(|content_type| ("Content-Type", PhpString::from(content_type)));
     let headers = ResponseHeaderBag::new(headers).map_err(http)?;
 
-    Response::new(Some(content.into()), 200, headers).map_err(http)
+    Response::new(Some(content), 200, headers).map_err(http)
 }
 
-fn redirect(url: &str) -> Action {
+/// `InjectTurbo`: loads Turbo in the page, if the test wants it.
+pub(super) fn inject_turbo(content: PhpString, content_type: Option<&str>) -> PhpString {
+    if !TURBO.get() || content_type.is_some_and(|content_type| content_type != "text/html") {
+        return content;
+    }
+
+    content
+        .to_string_lossy()
+        .replace("</head>", "<script src=\"/turbo.js\"></script></head>")
+        .into()
+}
+
+pub(super) fn redirect(url: &str) -> Action {
+    redirect_with(url, 302)
+}
+
+pub(super) fn redirect_with(url: &str, status: i64) -> Action {
     const NO_HEADERS: [(&str, PhpString); 0] = [];
 
-    RedirectResponse::new(url, 302, NO_HEADERS)
+    RedirectResponse::new(url, status, NO_HEADERS)
         .map(Response::from)
         .map_err(http)
 }
@@ -360,6 +374,13 @@ fn zip() -> Action {
 
 thread_local! {
     static PAGE1: RefCell<Option<String>> = const { RefCell::new(None) };
+    static TURBO: Cell<bool> = const { Cell::new(false) };
+}
+
+/// `$_SERVER['TURBO']`.
+#[cfg(feature = "playwright")]
+pub fn set_turbo(turbo: bool) {
+    TURBO.set(turbo);
 }
 
 /// Runs `callback` with `html` as the page `/page1`, if there is one.
@@ -383,26 +404,37 @@ fn program() -> Program {
     classes
         .declare_class(
             Class::new(CLASS)
-                .with_method(request_action("page1", page1))
-                .with_method(action("page2", Vec::new(), |_| respond("success", None)))
-                .with_method(request_action("readSession", read_session))
-                .with_method(action("text", Vec::new(), |_| {
+                .with_method(request_action(CLASS, "page1", page1))
+                .with_method(action(CLASS, "page2", Vec::new(), |_| {
+                    respond("success", None)
+                }))
+                .with_method(request_action(CLASS, "readSession", read_session))
+                .with_method(action(CLASS, "text", Vec::new(), |_| {
                     respond("text content", Some("text/plain"))
                 }))
-                .with_method(action("javascript", Vec::new(), |_| {
+                .with_method(action(CLASS, "javascript", Vec::new(), |_| {
                     respond(file("javascript.html"), None)
                 }))
-                .with_method(action("xml", Vec::new(), |_| {
+                .with_method(action(CLASS, "xml", Vec::new(), |_| {
                     respond(file("xml.xml"), Some("text/xml"))
                 }))
-                .with_method(request_action("submitForm", submit_form))
-                .with_method(request_action("httpMethod", http_method))
-                .with_method(request_action("json", json))
-                .with_method(action("exception", Vec::new(), |_| Err(custom_exception())))
-                .with_method(action("redirect1", Vec::new(), |_| redirect("/redirect2")))
-                .with_method(action("redirect2", Vec::new(), |_| redirect("/redirect3")))
-                .with_method(action("redirect3", Vec::new(), |_| redirect("/page1")))
+                .with_method(request_action(CLASS, "submitForm", submit_form))
+                .with_method(request_action(CLASS, "httpMethod", http_method))
+                .with_method(request_action(CLASS, "json", json))
+                .with_method(action(CLASS, "exception", Vec::new(), |_| {
+                    Err(custom_exception())
+                }))
+                .with_method(action(CLASS, "redirect1", Vec::new(), |_| {
+                    redirect("/redirect2")
+                }))
+                .with_method(action(CLASS, "redirect2", Vec::new(), |_| {
+                    redirect("/redirect3")
+                }))
+                .with_method(action(CLASS, "redirect3", Vec::new(), |_| {
+                    redirect("/page1")
+                }))
                 .with_method(action(
+                    CLASS,
                     "user",
                     vec![
                         optional("container", "Psr\\Container\\ContainerInterface"),
@@ -410,13 +442,16 @@ fn program() -> Program {
                     ],
                     user,
                 ))
-                .with_method(action("login", Vec::new(), |_| {
+                .with_method(action(CLASS, "login", Vec::new(), |_| {
                     respond(file("login.html"), None)
                 }))
-                .with_method(action("logout", Vec::new(), |_| respond("", None)))
-                .with_method(action("zip", Vec::new(), |_| zip())),
+                .with_method(action(CLASS, "logout", Vec::new(), |_| respond("", None)))
+                .with_method(action(CLASS, "zip", Vec::new(), |_| zip())),
         )
         .expect("the kernel's class");
+    classes
+        .declare_class(navigation::controller())
+        .expect("the controller's class");
     for class in [
         Class::new("Exception"),
         Class::new("RuntimeException").extends("Exception"),
@@ -573,6 +608,7 @@ impl MicroKernelSubclass for Kernel {
                 .add(name, path)?
                 .controller(format!("kernel::{method}").as_str())?;
         }
+        navigation::configure_routes(routes)?;
 
         Ok(())
     }

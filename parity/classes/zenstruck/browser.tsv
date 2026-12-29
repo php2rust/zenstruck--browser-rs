@@ -12,18 +12,18 @@ src/Browser/Internal/BrowserState.php	BrowserState	15	ported	crates/browser/src/
 src/Browser/Internal/KernelBrowserBehavior.php	KernelBrowserBehavior	94	ported	crates/browser/src/core.rs
 src/Browser/Json.php	Json	174	ported	crates/browser/src/json.rs
 src/Browser/KernelBrowser.php	KernelBrowser	84	ported	crates/browser/src/kernel_browser.rs
-src/Browser/PantherBrowser.php	PantherBrowser	154	n/a: a driver of a real browser (Panther or Playwright) is a PHP client; not ported	
-src/Browser/PlaywrightBrowser.php	PlaywrightBrowser	214	n/a: a driver of a real browser (Panther or Playwright) is a PHP client; not ported	
+src/Browser/PantherBrowser.php	PantherBrowser	154	n/a: Panther, a PHP client of a real browser, is not ported; upstream deprecates it	
+src/Browser/PlaywrightBrowser.php	PlaywrightBrowser	214	ported	crates/browser/src/playwright/browser.rs
 src/Browser/Session.php	Session	197	ported	crates/browser/src/session/mod.rs
 src/Browser/Session/Assert.php	Assert	56	ported	crates/browser/src/session/assert.rs
 src/Browser/Session/Driver.php	Driver	86	ported	crates/browser/src/session/driver.rs
-src/Browser/Session/Driver/BrowserKitDriver.php	BrowserKitDriver	464	ported	crates/browser/src/session/driver.rs
-src/Browser/Session/Driver/PantherDriver.php	PantherDriver	289	n/a: a driver of a real browser (Panther or Playwright) is a PHP client; not ported	
-src/Browser/Session/Driver/PlaywrightDriver.php	PlaywrightDriver	291	n/a: a driver of a real browser (Panther or Playwright) is a PHP client; not ported	
-src/Browser/Session/Playwright/Assertions.php	Assertions	25	n/a: a driver of a real browser (Panther or Playwright) is a PHP client; not ported	
-src/Browser/Session/Playwright/CookieJar.php	CookieJar	96	n/a: a driver of a real browser (Panther or Playwright) is a PHP client; not ported	
-src/Browser/Session/Playwright/Selectors.php	Selectors	47	n/a: a driver of a real browser (Panther or Playwright) is a PHP client; not ported	
-src/Browser/Session/Playwright/Wait.php	Wait	55	n/a: a driver of a real browser (Panther or Playwright) is a PHP client; not ported	
+src/Browser/Session/Driver/BrowserKitDriver.php	BrowserKitDriver	464	ported	crates/browser/src/session/browser_kit_driver.rs
+src/Browser/Session/Driver/PantherDriver.php	PantherDriver	289	n/a: Panther, a PHP client of a real browser, is not ported; upstream deprecates it	
+src/Browser/Session/Driver/PlaywrightDriver.php	PlaywrightDriver	291	ported	crates/browser/src/playwright/driver.rs
+src/Browser/Session/Playwright/Assertions.php	Assertions	25	ported	crates/browser/src/playwright/driver.rs
+src/Browser/Session/Playwright/CookieJar.php	CookieJar	96	ported	crates/browser/src/playwright/cookies.rs
+src/Browser/Session/Playwright/Selectors.php	Selectors	47	ported	crates/browser/src/htmlable.rs
+src/Browser/Session/Playwright/Wait.php	Wait	55	ported	crates/browser/src/playwright/driver.rs
 src/Browser/Test/BootstrappedExtension.php	BootstrappedExtension	107	n/a: subscribers to PHPUnit's events; the test harness calls BrowserExtension	
 src/Browser/Test/BrowserExtension.php	BrowserExtension BrowserExtension	17	ported	crates/browser/src/test/browser_extension.rs
 src/Browser/Test/HasBrowser.php	HasBrowser	177	ported	crates/browser/src/test/has_browser.rs

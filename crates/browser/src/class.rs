@@ -19,6 +19,10 @@ pub const HTML_BROWSER: &str = "Zenstruck\\Browser\\HtmlBrowser";
 /// The class of [`ApiBrowser`](crate::ApiBrowser).
 pub const API_BROWSER: &str = "Zenstruck\\Browser\\ApiBrowser";
 
+/// The class of [`PlaywrightBrowser`](crate::PlaywrightBrowser).
+#[cfg(feature = "playwright")]
+pub const PLAYWRIGHT_BROWSER: &str = "Zenstruck\\Browser\\PlaywrightBrowser";
+
 /// Whether a class can have objects.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ClassKind {
@@ -42,6 +46,8 @@ const OWN: &[(&str, &str, ClassKind)] = &[
     (KERNEL_BROWSER, BROWSER, ClassKind::Abstract),
     (HTML_BROWSER, KERNEL_BROWSER, ClassKind::Concrete),
     (API_BROWSER, BROWSER, ClassKind::Concrete),
+    #[cfg(feature = "playwright")]
+    (PLAYWRIGHT_BROWSER, BROWSER, ClassKind::Concrete),
 ];
 
 /// Declares the class of an application's browser, so that the variables

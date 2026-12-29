@@ -7,7 +7,7 @@
 //   normalized version, null for a package only provided or replaced)
 //   and "dev": the packages only the root's require-dev reaches;
 // - "platform": what FrameworkExtension asks of PHP: the loaded
-//   extensions and the OPENSSL_CIPHER_* constants;
+//   extensions;
 // - "functions": the names of PHP's own functions;
 // - "requests": [method, URL, parameters, status, URL after the redirects,
 //   content] of requests to the kernel;
@@ -64,6 +64,10 @@ $container = $kernel->getContainer()->get('test.service_container');
 $container->get('security.token_storage')->getToken();
 $container->get('session.factory')->createSession()->start();
 $kernel->shutdown();
+// a container without debug reads more classes
+$kernel = new Kernel('test', false);
+$kernel->boot();
+$kernel->shutdown();
 
 $versions = [];
 $dev = [];
@@ -78,13 +82,7 @@ foreach (InstalledVersions::getAllRawData() as $data) {
 ksort($versions);
 sort($dev);
 
-$ciphers = [];
-foreach (get_defined_constants() as $constant => $value) {
-    if (str_starts_with($constant, 'OPENSSL_CIPHER_')) {
-        $ciphers[$constant] = $value;
-    }
-}
-$platform = ['extensions' => get_loaded_extensions(), 'openssl_ciphers' => $ciphers];
+$platform = ['extensions' => get_loaded_extensions()];
 
 $json = static fn (mixed $value): string => json_encode($value, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
 foreach (['versions' => $versions, 'dev' => $dev, 'platform' => $platform, 'functions' => get_defined_functions()['internal'], 'requests' => $requests] as $key => $value) {

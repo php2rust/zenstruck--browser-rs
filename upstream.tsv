@@ -1,5 +1,6 @@
 # Other sources: name	repository	tag or commit
-# Parts of them are ported in crates/browser/src/{mink,assert,jmespath,json_schema}.
+# Parts of them are ported in crates/browser/src/{mink,assert,jmespath,json_schema,playwright}.
+playwright-php/playwright-symfony	https://github.com/playwright-php/playwright-symfony.git	fa0dc9d6ebea97172c7686e59043362b79613bee
 behat/mink	https://github.com/minkphp/Mink.git	9b08f62937c173affe070c04bb072d7ea1db1be5
 zenstruck/assert	https://github.com/zenstruck/assert.git	cc01f59525c904ae94a613ce047490f5e078abc2
 mtdowling/jmespath.php	https://github.com/jmespath/jmespath.php.git	eba15fffa2c76e272a41428548a0166d3075c35a

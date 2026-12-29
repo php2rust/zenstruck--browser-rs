@@ -16,6 +16,13 @@ Copyright (c) 2014 Michael Dowling, https://github.com/mtdowling
 justinrainbow/json-schema (https://github.com/jsonrainbow/json-schema)
 Copyright (c) 2016
 
+playwright-php/playwright-symfony (https://github.com/playwright-php/playwright-symfony)
+Copyright (c) 2025-present Simon André & Playwright PHP
+
+The tests contain Turbo 8.0.23 (https://github.com/hotwired/turbo), which also
+has the MIT licence.
+Copyright (c) 37signals LLC
+
 The authors of these packages did not make this port and do not endorse it.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

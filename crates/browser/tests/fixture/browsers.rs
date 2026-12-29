@@ -84,18 +84,18 @@ impl CustomHttpOptions {
     }
 }
 
-pub struct TestComponent1 {
-    browser: KernelBrowser,
+pub struct TestComponent1<B> {
+    browser: B,
 }
 
-impl Component for TestComponent1 {
-    type Browser = KernelBrowser;
+impl<B: Browser + Htmlable> Component for TestComponent1<B> {
+    type Browser = B;
 
-    fn new(browser: KernelBrowser) -> Self {
+    fn new(browser: B) -> Self {
         Self { browser }
     }
 
-    fn browser(&self) -> &KernelBrowser {
+    fn browser(&self) -> &B {
         &self.browser
     }
 
@@ -108,7 +108,7 @@ impl Component for TestComponent1 {
     }
 }
 
-impl TestComponent1 {
+impl<B: Browser + Htmlable> TestComponent1<B> {
     pub fn assert_title(&self, expected: &str) -> Result<()> {
         self.browser()
             .clone()
@@ -118,16 +118,16 @@ impl TestComponent1 {
 }
 
 #[expect(clippy::struct_excessive_bools, reason = "upstream's two flags")]
-pub struct TestComponent2 {
-    browser: KernelBrowser,
+pub struct TestComponent2<B> {
+    browser: B,
     pub pre_actions_called: bool,
     pub pre_assertions_called: bool,
 }
 
-impl Component for TestComponent2 {
-    type Browser = KernelBrowser;
+impl<B: Browser + Htmlable> Component for TestComponent2<B> {
+    type Browser = B;
 
-    fn new(browser: KernelBrowser) -> Self {
+    fn new(browser: B) -> Self {
         Self {
             browser,
             pre_actions_called: false,
@@ -135,7 +135,7 @@ impl Component for TestComponent2 {
         }
     }
 
-    fn browser(&self) -> &KernelBrowser {
+    fn browser(&self) -> &B {
         &self.browser
     }
 

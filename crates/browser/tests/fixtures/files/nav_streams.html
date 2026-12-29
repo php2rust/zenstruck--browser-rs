@@ -1,0 +1,17 @@
+<ul id="items">
+    <li id="item-1">item 1</li>
+    <li id="item-2">item 2</li>
+</ul>
+<div id="message">original message</div>
+<p id="refreshes">refreshes: %refreshes%</p>
+<form action="/nav/streams" method="post">
+    <button name="stream" value="append">append stream</button>
+<button name="stream" value="prepend">prepend stream</button>
+<button name="stream" value="replace">replace stream</button>
+<button name="stream" value="update">update stream</button>
+<button name="stream" value="remove">remove stream</button>
+<button name="stream" value="before">before stream</button>
+<button name="stream" value="after">after stream</button>
+<button name="stream" value="refresh">refresh stream</button>
+</form>
+<button id="inline-stream" onclick="document.body.insertAdjacentHTML('beforeend', '<turbo-stream action=&quot;update&quot; target=&quot;message&quot;><template>inline message</template></turbo-stream>')">inline stream</button>

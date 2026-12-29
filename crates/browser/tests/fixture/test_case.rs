@@ -15,8 +15,12 @@ use std::sync::{Arc, Mutex};
 use std::{env, fs, process, thread};
 
 use php2rs_compatibility_tools::value::{PhpArray, Value};
+#[cfg(feature = "playwright")]
+use php2rs_zenstruck_browser::PlaywrightBrowser;
+#[cfg(feature = "playwright")]
+use php2rs_zenstruck_browser::playwright::{Assets, PlaywrightOptions};
 use php2rs_zenstruck_browser::test::HasBrowser;
-use php2rs_zenstruck_browser::{ApiBrowser, KernelBrowser, Result};
+use php2rs_zenstruck_browser::{ApiBrowser, Browser, Htmlable, KernelBrowser, Result};
 use symfony_dependency_injection::exception;
 use symfony_dependency_injection::kernel::AbstractKernel;
 use symfony_dotenv::Globals;
@@ -73,6 +77,12 @@ impl TestCase {
         let root = env::temp_dir().join(format!("php2rs-browser-{}-{number}", process::id()));
         fs::create_dir_all(&root).expect("a directory");
         let root = root.canonicalize().expect("a directory");
+        // Windows does not accept `/` in its long form of a path.
+        let root = root
+            .to_str()
+            .and_then(|root| root.strip_prefix(r"\\?\"))
+            .map(|root| PathBuf::from(root.replace('\\', "/")))
+            .unwrap_or(root);
         let mut globals = Globals::new();
         for (name, value) in [
             ("KERNEL_CLASS", kernel::CLASS),
@@ -188,6 +198,166 @@ impl Drop for TestCase {
         }
     }
 }
+
+/// A test case for the tests of upstream's trait `BrowserTests`.
+pub trait BrowserCase {
+    /// What `$this->browser()` gives.
+    type Browser: Browser + Htmlable + 'static;
+
+    /// `$this->browser()`.
+    fn browser(&self) -> Result<Self::Browser>;
+
+    /// The file below `BROWSER_SOURCE_DIR`.
+    fn source(&self, name: &str) -> PathBuf;
+
+    /// Runs a test in each test case of this kind.
+    fn each(test: impl Fn(&Self) -> Result<()>);
+}
+
+impl BrowserCase for TestCase {
+    type Browser = KernelBrowser;
+
+    fn browser(&self) -> Result<KernelBrowser> {
+        Self::browser(self)
+    }
+
+    fn source(&self, name: &str) -> PathBuf {
+        Self::source(self, name)
+    }
+
+    fn each(test: impl Fn(&Self) -> Result<()>) {
+        each_case(test);
+    }
+}
+
+/// `PlaywrightBrowserTest`, and, with Turbo, `TurboPlaywrightBrowserTest`.
+#[cfg(feature = "playwright")]
+pub struct PlaywrightCase<const TURBO: bool>(TestCase);
+
+#[cfg(feature = "playwright")]
+impl<const TURBO: bool> PlaywrightCase<TURBO> {
+    /// The variables `PLAYWRIGHT_*` of the process select the browser.
+    pub fn new() -> Self {
+        let case = TestCase::kernel();
+        for (name, directory) in [
+            ("BROWSER_SCREENSHOT_DIR", "screenshots"),
+            ("BROWSER_CONSOLE_LOG_DIR", "console-logs"),
+        ] {
+            case.set_server(name, &case.root.join(directory).to_string_lossy());
+        }
+        for (name, value) in env::vars().filter(|(name, _)| name.starts_with("PLAYWRIGHT_")) {
+            case.set_server(&name, &value);
+        }
+        kernel::set_turbo(TURBO);
+
+        Self(case)
+    }
+}
+
+/// What only the tests of `PlaywrightBrowser` use.
+#[cfg(feature = "playwright")]
+pub trait RealBrowserCase: BrowserCase<Browser = PlaywrightBrowser> {
+    /// `$_SERVER[$name] = $value`.
+    fn set_server(&self, name: &str, value: &str);
+
+    /// The file that a browser saved.
+    fn saved(&self, name: &str) -> PathBuf;
+}
+
+#[cfg(feature = "playwright")]
+impl<const TURBO: bool> RealBrowserCase for PlaywrightCase<TURBO> {
+    fn set_server(&self, name: &str, value: &str) {
+        self.0.set_server(name, value);
+    }
+
+    fn saved(&self, name: &str) -> PathBuf {
+        self.0.root.join(name)
+    }
+}
+
+#[cfg(feature = "playwright")]
+impl<const TURBO: bool> Drop for PlaywrightCase<TURBO> {
+    fn drop(&mut self) {
+        kernel::set_turbo(false);
+    }
+}
+
+#[cfg(feature = "playwright")]
+impl<const TURBO: bool> BrowserCase for PlaywrightCase<TURBO> {
+    type Browser = PlaywrightBrowser;
+
+    fn browser(&self) -> Result<PlaywrightBrowser> {
+        let mut options = PlaywrightOptions::from_environment(&self.0.globals.lock().unwrap());
+        // The configuration of upstream's kernel.
+        options.assets = Assets {
+            public_roots: vec![concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/files").into()],
+            prefixes: vec!["/turbo.js".to_owned()],
+        };
+
+        self.0.has_browser().playwright_browser_with(options)
+    }
+
+    fn source(&self, name: &str) -> PathBuf {
+        self.0.source(name)
+    }
+
+    fn each(test: impl Fn(&Self) -> Result<()>) {
+        test(&Self::new()).expect("the test");
+    }
+}
+
+/// Runs each test for the browsers over a kernel, and, with a real browser,
+/// for `PlaywrightBrowser`, without and with Turbo.
+macro_rules! browser_tests {
+    ($($name:ident),* $(,)?) => {
+        mod kernel {
+            use crate::fixture::test_case::TestCase;
+
+            $(
+                #[test]
+                fn $name() {
+                    super::$name::<TestCase>();
+                }
+            )*
+        }
+
+        playwright_tests! { $($name),* }
+    };
+}
+
+/// Runs each test for `PlaywrightBrowser`, without and with Turbo.
+macro_rules! playwright_tests {
+    ($($name:ident),* $(,)?) => {
+        #[cfg(feature = "playwright")]
+        mod playwright {
+            use crate::fixture::test_case::PlaywrightCase;
+
+            $(
+                #[test]
+                #[ignore = "needs a real browser"]
+                fn $name() {
+                    super::$name::<PlaywrightCase<false>>();
+                }
+            )*
+        }
+
+        #[cfg(feature = "playwright")]
+        mod turbo {
+            use crate::fixture::test_case::PlaywrightCase;
+
+            $(
+                #[test]
+                #[ignore = "needs a real browser"]
+                fn $name() {
+                    super::$name::<PlaywrightCase<true>>();
+                }
+            )*
+        }
+    };
+}
+
+pub(crate) use browser_tests;
+pub(crate) use playwright_tests;
 
 /// Runs a test in the two test cases, as PHPUnit runs the tests of
 /// upstream's trait `KernelBrowserTests`.

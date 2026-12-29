@@ -16,8 +16,12 @@ use symfony_framework_bundle::test::kernel_test_case::{KernelTestCase, KernelTes
 use symfony_framework_bundle::test::web_test_case::{SharedClient, WebTestCase};
 
 use super::register_browser;
+#[cfg(feature = "playwright")]
+use crate::core::playwright_class;
 use crate::core::{Core, api_class, html_class};
 use crate::error::runtime;
+#[cfg(feature = "playwright")]
+use crate::playwright::{PlaywrightBrowser, PlaywrightOptions};
 use crate::{ApiBrowser, KernelBrowser, Result};
 
 /// The browsers of a test case.
@@ -66,6 +70,51 @@ pub trait HasBrowser {
 
         self.create_browser(&class, options, server)
             .map(ApiBrowser::from_core)
+    }
+
+    /// A browser that controls a real browser, whose class is
+    /// `PLAYWRIGHT_BROWSER_CLASS`. The variables of the environment give its
+    /// options ([`PlaywrightOptions::from_environment`]).
+    ///
+    /// # Errors
+    ///
+    /// Those of [`Self::playwright_browser_with`].
+    #[cfg(feature = "playwright")]
+    fn playwright_browser(&self) -> Result<PlaywrightBrowser> {
+        let options = with(&self.browser_globals(), PlaywrightOptions::from_environment);
+
+        self.playwright_browser_with(options)
+    }
+
+    /// [`Self::playwright_browser`], with the options that PHP has in the
+    /// configuration of `PlaywrightBundle`, such as
+    /// [`PlaywrightOptions::assets`].
+    ///
+    /// # Errors
+    ///
+    /// The kernel or the real browser does not start, or the class is not
+    /// correct.
+    #[cfg(feature = "playwright")]
+    fn playwright_browser_with(&self, playwright: PlaywrightOptions) -> Result<PlaywrightBrowser> {
+        let globals = self.browser_globals();
+        let class = with(&globals, playwright_class)?;
+        let options = with(&globals, playwright_browser_options);
+        let client = self.playwright_client()?;
+        let browser = PlaywrightBrowser::new(&class, client, playwright, options, globals)?;
+        register_browser(browser.clone());
+
+        Ok(browser)
+    }
+
+    /// The client of [`Self::playwright_browser`]: the browsers of a test
+    /// have the same kernel.
+    ///
+    /// # Errors
+    ///
+    /// The kernel does not start.
+    #[cfg(feature = "playwright")]
+    fn playwright_client(&self) -> Result<SharedClient> {
+        self.browser_client(&PhpArray::new(), &PhpArray::new())
     }
 
     /// A browser of the class.
@@ -118,9 +167,58 @@ fn browser_options(globals: &Globals) -> PhpArray {
     options
 }
 
+/// The options of a browser that controls a real browser.
+#[cfg(feature = "playwright")]
+fn playwright_browser_options(globals: &Globals) -> PhpArray {
+    let mut options = browser_options(globals);
+    for (option, name, default) in [
+        (
+            "screenshot_dir",
+            "BROWSER_SCREENSHOT_DIR",
+            Value::string("./var/browser/screenshots"),
+        ),
+        (
+            "console_log_dir",
+            "BROWSER_CONSOLE_LOG_DIR",
+            Value::string("./var/browser/console-logs"),
+        ),
+        ("default_timeout", "BROWSER_DEFAULT_TIMEOUT", Value::Null),
+    ] {
+        options.insert(
+            option,
+            globals.server.get(&name.into()).cloned().unwrap_or(default),
+        );
+    }
+
+    options
+}
+
+/// A client of the kernel that runs, or of a new one.
+#[cfg(feature = "playwright")]
+fn kernel_client<H: KernelTestCaseHooks>(case: &KernelTestCase<H>) -> Result<SharedClient> {
+    let kernel = case
+        .kernel()
+        .filter(|_| case.booted())
+        .map_or_else(|| case.boot_kernel(&PhpArray::new()).map_err(to_thrown), Ok)?;
+    let class = case.class().unwrap_or_default();
+
+    Ok(Handle::new(SymfonyKernelBrowser::browser(
+        &class,
+        kernel,
+        &PhpArray::new(),
+        None,
+        None,
+    )))
+}
+
 impl<H: KernelTestCaseHooks> HasBrowser for WebTestCase<H> {
     fn browser_globals(&self) -> Arc<Mutex<Globals>> {
         self.globals_handle()
+    }
+
+    #[cfg(feature = "playwright")]
+    fn playwright_client(&self) -> Result<SharedClient> {
+        kernel_client(self)
     }
 
     fn browser_client(&self, options: &PhpArray, server: &PhpArray) -> Result<SharedClient> {
@@ -133,6 +231,11 @@ impl<H: KernelTestCaseHooks> HasBrowser for WebTestCase<H> {
 impl<H: KernelTestCaseHooks> HasBrowser for KernelTestCase<H> {
     fn browser_globals(&self) -> Arc<Mutex<Globals>> {
         self.globals_handle()
+    }
+
+    #[cfg(feature = "playwright")]
+    fn playwright_client(&self) -> Result<SharedClient> {
+        kernel_client(self)
     }
 
     fn browser_client(&self, options: &PhpArray, server: &PhpArray) -> Result<SharedClient> {

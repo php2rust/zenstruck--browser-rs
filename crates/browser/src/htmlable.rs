@@ -1,4 +1,4 @@
-//! Upstream: zenstruck/browser src/Browser/Htmlable.php
+//! Upstream: zenstruck/browser src/Browser/Htmlable.php src/Browser/Session/Playwright/Selectors.php
 
 use std::path::Path;
 
@@ -7,7 +7,7 @@ use php2rs_compatibility_tools::value::{PhpArray, Value};
 use crate::assert::fail;
 use crate::error::invalid_argument;
 use crate::mink::{NodeElement, Selector, TraversableElement as _, WebAssert, element_not_found};
-use crate::{Browser, HttpOptions, Result};
+use crate::{Browser, HttpOptions, Result, Session};
 
 /// The actions and the assertions of a browser for pages.
 ///
@@ -245,44 +245,53 @@ pub trait Htmlable: Browser {
 
     /// The button, the link or the element with a CSS selector.
     fn get_clickable_element(&self, selector: &str) -> Result<NodeElement> {
-        let page = self.session().page()?;
-        let arguments = || PhpArray::list([Value::string(selector)]);
-        let button = page.find_button(selector)?;
-        let mut element = button.clone();
-        if element.is_none() {
-            element = page.find_link(selector)?;
-        }
-        if element.is_none() {
-            element = page.find(Selector::Css, selector)?;
-        }
-        let element =
-            element.ok_or_else(|| fail("Clickable element \"%s\" not found.", &arguments()))?;
-        if !element.is_visible()? {
-            return Err(fail(
-                "Clickable element \"%s\" is not visible.",
-                &arguments(),
-            ));
-        }
-        if let Some(button) = button
-            && !button.is_visible()?
-        {
-            return Err(fail("Button \"%s\" is not visible.", &arguments()));
-        }
-
-        Ok(element)
+        self.session().page()?;
+        self.session()
+            .eventually(|session| find_clickable_element(session, selector))
     }
 
     /// The field.
     fn get_field(&self, selector: &str) -> Result<NodeElement> {
-        self.session()
-            .page()?
-            .find_field(selector)?
-            .ok_or_else(|| element_not_found("form field", "id|name|label|value", selector))
+        self.session().page()?;
+        self.session().eventually(|session| {
+            session
+                .get_page()
+                .find_field(selector)?
+                .ok_or_else(|| element_not_found("form field", "id|name|label|value", selector))
+        })
     }
 }
 
-fn run<B: Browser>(browser: B, assertion: impl FnOnce(&WebAssert) -> Result<()>) -> Result<B> {
+fn run<B: Browser>(browser: B, assertion: impl Fn(&WebAssert) -> Result<()>) -> Result<B> {
     browser.session().assert()?.run(assertion)?;
 
     Ok(browser)
+}
+
+fn find_clickable_element(session: &Session, selector: &str) -> Result<NodeElement> {
+    let page = session.get_page();
+    let arguments = || PhpArray::list([Value::string(selector)]);
+    let button = page.find_button(selector)?;
+    let mut element = button.clone();
+    if element.is_none() {
+        element = page.find_link(selector)?;
+    }
+    if element.is_none() {
+        element = page.find(Selector::Css, selector)?;
+    }
+    let element =
+        element.ok_or_else(|| fail("Clickable element \"%s\" not found.", &arguments()))?;
+    if !element.is_visible()? {
+        return Err(fail(
+            "Clickable element \"%s\" is not visible.",
+            &arguments(),
+        ));
+    }
+    if let Some(button) = button
+        && !button.is_visible()?
+    {
+        return Err(fail("Button \"%s\" is not visible.", &arguments()));
+    }
+
+    Ok(element)
 }
