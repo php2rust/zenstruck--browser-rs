@@ -20,7 +20,7 @@ pub fn deprecated_method(method: &str) {
 )]
 pub trait KernelBrowserMethods: Htmlable {
     /// Sets the options that each request of the API has.
-    #[deprecated(note = "use `.api()?.set_default_http_options()`")]
+    #[deprecated(since = "1.16.0", note = "use `.api()?.set_default_http_options()`")]
     #[must_use]
     fn set_default_http_options(self, options: impl Into<HttpOptions>) -> Self {
         deprecated_method("setDefaultHttpOptions");
@@ -34,7 +34,7 @@ pub trait KernelBrowserMethods: Htmlable {
     }
 
     /// Makes a request.
-    #[deprecated(note = "use `.api()?.request()`")]
+    #[deprecated(since = "1.16.0", note = "use `.api()?.request()`")]
     fn request(self, method: &str, url: &str, options: impl Into<HttpOptions>) -> Result<Self> {
         deprecated_method("request");
         self.core().request(method, url, options)?;
@@ -43,7 +43,7 @@ pub trait KernelBrowserMethods: Htmlable {
     }
 
     /// Makes a `GET` request.
-    #[deprecated(note = "use `.api()?.get()`")]
+    #[deprecated(since = "1.16.0", note = "use `.api()?.get()`")]
     fn get(self, url: &str, options: impl Into<HttpOptions>) -> Result<Self> {
         deprecated_method("get");
         self.core().request("GET", url, options)?;
@@ -52,7 +52,7 @@ pub trait KernelBrowserMethods: Htmlable {
     }
 
     /// Makes a `POST` request.
-    #[deprecated(note = "use `.api()?.post()`")]
+    #[deprecated(since = "1.16.0", note = "use `.api()?.post()`")]
     fn post(self, url: &str, options: impl Into<HttpOptions>) -> Result<Self> {
         deprecated_method("post");
         self.core().request("POST", url, options)?;
@@ -61,7 +61,7 @@ pub trait KernelBrowserMethods: Htmlable {
     }
 
     /// Makes a `PUT` request.
-    #[deprecated(note = "use `.api()?.put()`")]
+    #[deprecated(since = "1.16.0", note = "use `.api()?.put()`")]
     fn put(self, url: &str, options: impl Into<HttpOptions>) -> Result<Self> {
         deprecated_method("put");
         self.core().request("PUT", url, options)?;
@@ -70,7 +70,7 @@ pub trait KernelBrowserMethods: Htmlable {
     }
 
     /// Makes a `PATCH` request.
-    #[deprecated(note = "use `.api()?.patch()`")]
+    #[deprecated(since = "1.16.0", note = "use `.api()?.patch()`")]
     fn patch(self, url: &str, options: impl Into<HttpOptions>) -> Result<Self> {
         deprecated_method("patch");
         self.core().request("PATCH", url, options)?;
@@ -79,7 +79,7 @@ pub trait KernelBrowserMethods: Htmlable {
     }
 
     /// Makes a `DELETE` request.
-    #[deprecated(note = "use `.api()?.delete()`")]
+    #[deprecated(since = "1.16.0", note = "use `.api()?.delete()`")]
     fn delete(self, url: &str, options: impl Into<HttpOptions>) -> Result<Self> {
         deprecated_method("delete");
         self.core().request("DELETE", url, options)?;
@@ -88,21 +88,21 @@ pub trait KernelBrowserMethods: Htmlable {
     }
 
     /// The response is JSON.
-    #[deprecated(note = "use `.api()?.assert_json()`")]
+    #[deprecated(since = "1.16.0", note = "use `.api()?.assert_json()`")]
     fn assert_json(self) -> Result<Self> {
         deprecated_method("assertJson");
         self.assert_content_type("json")
     }
 
     /// The response is XML.
-    #[deprecated(note = "use `.api()?.assert_xml()`")]
+    #[deprecated(since = "1.16.0", note = "use `.api()?.assert_xml()`")]
     fn assert_xml(self) -> Result<Self> {
         deprecated_method("assertXml");
         self.assert_content_type("xml")
     }
 
     /// The response is JSON whose value for `expression` is `expected`.
-    #[deprecated(note = "use `.api()?.assert_json_matches()`")]
+    #[deprecated(since = "1.16.0", note = "use `.api()?.assert_json_matches()`")]
     fn assert_json_matches(self, expression: &str, expected: impl Into<Value>) -> Result<Self> {
         deprecated_method("assertJsonMatches");
         json(&self)?.assert_matches(expression, expected)?;
@@ -111,7 +111,7 @@ pub trait KernelBrowserMethods: Htmlable {
     }
 
     /// The JSON document of the response.
-    #[deprecated(note = "use `.api()?.json()`")]
+    #[deprecated(since = "1.16.0", note = "use `.api()?.json()`")]
     fn json(&self) -> Result<Json> {
         deprecated_method("json");
         json(self)
